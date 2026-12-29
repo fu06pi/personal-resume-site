@@ -1,34 +1,26 @@
-# Chain Lan — Finance & Market Research Portfolio
+# 藍振虔 Chain Lan ｜ 市場筆記
 
-**Live site:** https://fu06pi.github.io/personal-resume-site/  
-**Source:** https://github.com/fu06pi/personal-resume-site  
-**Public content edition:** 2026-10-26  
-**Deployment:** GitHub Pages, `main` branch root  
-**Stack:** HTML5, CSS3, vanilla JavaScript (no build step, no external font or tracking requirement)
+[Public site](https://fu06pi.github.io/personal-resume-site/) · Research edition 2026-12-26 · Layout 2026-12-29
 
-## Positioning
+A Traditional Chinese portfolio about market research and financial analysis. GitHub Pages serves the root of `main`. No build, telemetry, external font or live market feed is required.
 
-A finance-first public portfolio for 藍振虔 (Chain Lan), a student in the Department of Finance at Shih Chien University, Taiwan. The site highlights securities-market research, falsifiable hypotheses, risk awareness and transparent progress. It is **not** a software-engineering CV or a claim of consistent trading profit. AI-assisted technical implementation is explicitly described as supporting work, not a core personal technical advantage.
+## Research and sources
 
-## Featured work and evidence boundaries
+The six entries cover TAIEX and TX price forecasts, Nanya Technology and Winbond, the retired XAUUSD reversal strategy, a League of Legends regression, a proposed opening-range study and a policy research project. The course projects are summaries only.
 
-| Work | Website status | Evidence / limitations |
-| --- | --- | --- |
-| TAIEX / TX OHLC forecasting & pre-market review | Research / development | Public repo: [tw-market-scenario-engine](https://github.com/fu06pi/tw-market-scenario-engine). As of documented October research plan, TEJ authorization, training, model comparisons and acceptance gates must be verified; do not claim TimesFM or ARIMA has achieved a target. |
-| MT5 / XAUUSD strategy validation | Historical research record | Public repo: [mt5-auto-trading-system](https://github.com/fu06pi/mt5-auto-trading-system). Historical June 2026 ICT/SMC baseline: 176 trades, -13.08% return, PF 0.55; failed live gate. Explicitly *not* live performance. |
-| Trump policy and Taiwanese electronics-equity prices | Academic research topic | Project topic based on the owner's October 2026 materials. Full school report is not publicly posted by this site. |
-| NQ / GC opening-range & market-structure research | Ongoing research | Process and research topics only (OR, VWAP, MAE/MFE). No claim of positive expectancy without supporting tested artifacts. |
+The interactive chart uses 179 shared evaluation days per market (2026-01-02 through 2026-09-30). These are retrospective comparisons with different information sets, with no new out-of-sample or live claims. MAE in basis points is normalized by the prior close. The five method rows in `assets/notes.js` match the HTML row order.
 
-## Site layout
+1. Night baseline, Ridge with night data in the gap model, and Ridge without night data use [price-comparison.csv](https://github.com/fu06pi/tw-market-scenario-engine/blob/d7de4eb93830616f53ad36d6a889baaffdfdf969/reports/academic/2026-11-16/price-comparison.csv), column `mae_bps`.
+2. The night residual and price-only TimesFM 3 models use [timesfm3-summary.json](https://github.com/fu06pi/tw-market-scenario-engine/blob/d7de4eb93830616f53ad36d6a889baaffdfdf969/reports/followup/2026-11-16/timesfm3-summary.json), fields ending in `_mae_bps` for open, high, low and close. Round the source values to two decimals.
+3. The [gold strategy retirement note](https://github.com/fu06pi/mt5-auto-trading-system/blob/af5845fd3e5d2e7615e522423c7e7ec5f03ed575/docs/retired_strategies/xauusd_ict_smc_reversal.md) documents the best tested variant, `ob_only`, with 133 simulated trades, PF 0.786 and 4.79% maximum drawdown. The original baseline was a different variant.
 
-- `#top` — finance-first hero and illustrative **non-performance** research diagram
-- `#work` — four featured projects with working category filters
-- `#about` — education, prior engineering study, completed general finance-ethics exam and career goals
-- `#approach` — hypothesis, validation and review framework
-- `#timeline` — evidence-aware research notes through October 2026
-- `#contact` — owner-controlled public contact points
+## Page structure
 
-### Content rules
+- `#top` introduces Chain Lan. The Taipei engraving is AI-generated artwork for this edition.
+- `#work` has category filters, an interactive comparison, a static two-market table and five expandable notes.
+- `#about`, `#approach`, `#timeline` and `#contact` cover background, forecasting practice, notes and public contact information.
+
+## Content rules
 
 1. Do not label intended internship applications as completed employment or internships.
 2. Do not present pending securities/futures/banking certifications as passed.
@@ -38,29 +30,8 @@ A finance-first public portfolio for 藍振虔 (Chain Lan), a student in the Dep
 6. Link to public source repositories and disclose AI-assisted development without overstating proficiency.
 7. Date historical metrics, distinguish strategy backtests from actual accounts, and retain failed trials where relevant.
 
-## Local preview
+## Preview and deploy
 
-Open `index.html` in a browser or serve the repository root:
+From the repository root run `python3 -m http.server 8088` and open http://localhost:8088/. Check all anchor targets and the 6 / 3 / 2 / 3 project counts. Switch markets and all four price fields, cross-check both close series with the table, and test the mobile menu including Escape. Without scripts, the navigation, default chart, table and project notes remain available. Check the narrowest display at 320px.
 
-```bash
-python3 -m http.server 8088
-```
-
-Visit http://localhost:8088/personal-resume-site/ only if the folder is mounted below the server root; when serving from the repo root directly, visit http://localhost:8088/.
-
-## Validation checklist
-
-- [ ] HTML parses and all internal `href="#..."` anchors exist
-- [ ] CSS loads from `assets/styles.css`
-- [ ] Project category filters work and update `aria-pressed`
-- [ ] Mobile navigation toggles `aria-expanded`, closes after selection
-- [ ] Responsive layouts at approximately 1050, 800 and 600px
-- [ ] Keyboard focus visible, reduced motion respected
-- [ ] No secrets, accounts, fabricated profit/accuracy, unsupported certification claims
-- [ ] GitHub Pages reflects the most recent `main` revision
-
-## Deployment and edits
-
-GitHub Pages serves from `main` root (no bundler). Update `index.html`, `assets/styles.css`, `README.md`, and `DESIGN.md`, commit, push, and verify published HTML and CSS.
-
-The hero plot is an **illustrative research-path SVG** rather than an OHLC market series. No live price feeds, backtest results or third-party API connections are embedded in this static site.
+Keep HTML fallback values, sources, scripts, styles, design notes and asset version queries in sync. After committing, verify Pages deployment for the same commit and inspect the public site.

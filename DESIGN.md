@@ -1,33 +1,19 @@
-# Chain Lan Portfolio — Visual Design System
+# 市場筆記
 
-**Edition:** 2026-10-26  
-**Brand context:** Finance student, securities-market research, risk-conscious thinking, transparent projects.
+2026-12-29 · Content based on the December 26 research edition
 
-## Design direction
+## Layout
 
-Editorial financial research, not a fintech sales landing page and not a developer terminal. Calm cream paper surfaces contrast with a deep blue-ink research hero. Restrained pale-lime highlights, technical micro-labels, generous whitespace, understated 1px borders and clear Chinese type hierarchy. Avoid decorative data dashboards that imply real performance.
+Open with the author's name, a brief first-person introduction and an original illustration of Taipei. Keep the atmospheric illustration separate from the research chart. The open book and vermilion bookmark also serve as the favicon.
 
-## Foundation
+The first study pairs a short result with five horizontal bars. The scale stays at zero to 160 basis points for every view. Recheck that ceiling when updating the data. Always print values and identify the minimum in text. The disclosure beneath the chart compares the two markets at close even without JavaScript.
 
-- Ink: `#12222a`; deep hero navy: `#101d26`; secondary dark: `#1b3038`
-- Cream: `#f5f5f0`; white paper: `#fffefa`; soft green panel: `#e8eddf`
-- Accent: pale lime `#d5f28a` on navy; muted green `#63816d` on paper
-- Rules / borders: `#d7ddd7`
-- Main font: system UI sans stack with Noto Sans TC / PingFang TC fallback; micro-labels: system monospace
-- Geometry: mostly square corners, sparse lines, small capsule states only
-- Sections: Hero → Research focus → Featured work → Background → Method → Timeline → Contact
-- Imagery: custom decorative SVG research pathway only, labeled non-market-data
+The rest of the index uses numbered rows with native disclosure controls. Keep education, method, chronology and contact anchored and legible as prose. Use factual questions and include negative results.
 
-## Layout, interaction and access
+## Visual references
 
-- Max page content width: 1180px; responsive container gutters 64px / 40px / 32px.
-- Responsive breakpoints: 1050px, 800px and 600px; single-column mobile.
-- Mobile nav: button with `aria-controls`, `aria-expanded`, touch-friendly target and link-triggered close.
-- Projects: semantic `article` cards; `data-category` filter uses button `aria-pressed` and the native `hidden` attribute.
-- Keyboard: skip link, visible focus rings; prefers-reduced-motion disables smooth scroll/transitions.
-- External links use `target="_blank"` with `rel="noopener noreferrer"`.
-- No external third-party font, chart dependency or tracking package.
-
-## Editorial rules
-
-Focus on rigorous curiosity and evidence, not seniority claims. Distinguish projects that are planned, running, historically verified, or failing. Never present diagram decoration as price charts or a model forecast. Link primary public source repos where possible. Do not embed the user's private uploaded coursework, accounts, API keys, or any live trading secrets.
+- Paper #faf9f4, ink #182747 and vermilion #b8371c for active controls and emphasis.
+- Traditional Chinese Ming or Song type for headings, system sans for text, tabular monospace for measured values. No font requests.
+- Content width up to 1180px. Collapse the study and text columns at 820px, then stack the masthead and provide mobile navigation at 700px.
+- Keep native links, visible focus, keyboard controls, button states, chart announcements and reduced-motion support.
+- The local skyline asset is an 1859 × 846 WebP. Use multiply blending over the paper background.
