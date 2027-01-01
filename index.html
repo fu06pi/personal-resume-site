@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>藍振虔 Chain Lan ｜ 市場筆記</title>
   <meta name="description" content="藍振虔，實踐大學財務金融學系。這裡收錄我對台股盤前預測、記憶體產業財報和交易策略的研究，也記下我為什麼放棄一些做法。">
-  <meta name="theme-color" content="#070b10">
+  <meta name="theme-color" content="#0c0c0c">
   <link rel="canonical" href="https://fu06pi.github.io/personal-resume-site/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="藍振虔 Chain Lan ｜ 市場筆記">
@@ -14,17 +14,26 @@
   <meta property="og:image" content="https://fu06pi.github.io/personal-resume-site/assets/taipei.webp">
   <meta property="og:image:alt" content="台北屋頂與遠山之間的台北 101">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=20270101b">
-  <script>document.documentElement.classList.add('js')</script>
-  <script defer src="assets/field.js?v=20270101b"></script>
-  <script defer src="assets/notes.js?v=20270101b"></script>
+  <link rel="stylesheet" href="assets/styles.css?v=20270101d">
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      var q = new URLSearchParams(location.search).get('palette');
+      var stored = null;
+      try { stored = localStorage.getItem('preview-palette'); } catch (e) {}
+      var p = q || stored || '1';
+      if (p !== '1' && p !== '2' && p !== '3') p = '1';
+      document.documentElement.setAttribute('data-palette', p);
+    })();
+  </script>
+  <script defer src="assets/pond.js?v=20270101d"></script>
+  <script defer src="assets/notes.js?v=20270101d"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
   <header class="desk-bar">
     <div class="wrap bar-inner">
-      <a class="brand" href="#top"><img src="assets/mark.svg" width="28" height="28" alt="">市場筆記</a>
-      <p class="desk-meta"><span>TPE DESK</span><span>實踐大學財金</span><span>2026.12.26</span></p>
+      <a class="brand" href="#top">市場筆記</a>
       <button class="menu" type="button" aria-controls="primary-nav" aria-expanded="false" hidden>選單<span aria-hidden="true"></span></button>
       <nav id="primary-nav" aria-label="主要導覽">
         <a href="#work">研究作品</a><a href="#about">關於我</a><a href="#approach">研究方法</a><a href="#timeline">近期紀錄</a><a href="#contact">聯絡我</a>
@@ -34,10 +43,10 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="name">
-      <canvas id="field" class="field" aria-hidden="true"></canvas>
+      <canvas id="pond" class="pond" aria-hidden="true"></canvas>
+      <h1 id="name" class="sr">藍振虔 Chain Lan</h1>
       <div class="hero-copy">
-        <h1 id="name">藍振虔 <i lang="en">Chain Lan</i></h1>
-        <p>財金系市場研究與量化回測<br>尋找銀行、證券與保險投資實習</p>
+        <p>財金系市場研究與量化回測，尋找銀行、證券與保險投資實習</p>
         <div class="actions">
           <a class="btn" href="#work">看研究作品</a>
           <a class="btn ghost" href="https://github.com/fu06pi" lang="en">GitHub</a>
@@ -277,5 +286,10 @@
     </div>
   </main>
   <footer class="wrap"><span>© 2026 藍振虔 Chain Lan</span><span>研究更新於 2026.12.26</span><a href="#top">回到頂端 ↑</a></footer>
+  <div class="palette-switch" role="group" aria-label="預覽配色" hidden>
+    <button type="button" data-set-palette="1" aria-pressed="true">1 墨</button>
+    <button type="button" data-set-palette="2" aria-pressed="false">2 池</button>
+    <button type="button" data-set-palette="3" aria-pressed="false">3 紙</button>
+  </div>
 </body>
 </html>

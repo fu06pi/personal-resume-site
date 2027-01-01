@@ -1,38 +1,43 @@
-# 粒子雕塑開場
+# ASCII 錦鯉池開場
 
-2027-01-01 · Second visual prototype. The first dark-terminal pass was rejected for being text-heavy and visually weak. Research copy is unchanged.
+2027-01-01 · Third visual prototype. The owner asked for a koi pond hero, no name in the center, and a new colour system. Research copy is unchanged.
 
 ## Direction
 
-The first screen is the animation. A dense pixel/ASCII field fills the viewport, bursts on load, and assembles into a large `藍振虔` sculpture with a quiet candlestick spine. Drag, tap and scroll tear the form apart; it reforms when the pointer lifts. The tone stays finance research, not a game HUD.
+The first screen is the pond. Several ASCII koi swim across a full-viewport canvas. Tap, click and drag leave ripples; nearby fish scatter, then settle back into cruise. Scroll shifts the water. The center stays empty for a later decision. The name is a visually hidden `h1`.
 
-Text on the first screen is only the name, one line of what he does, and two actions. The session panel and ticker are gone.
+Hero text is one line of what he does, plus two actions, placed at the bottom so they do not compete with the fish.
+
+## Palettes
+
+A preview-only switcher, also `?palette=1|2|3`:
+
+1. Ink black, warm white, one vermilion koi.
+2. Deep ink-green pond, cream, gold.
+3. Paper white, black ink fish, one red accent.
+
+The live `main` site does not show the switcher.
 
 ## Layout
 
-The desk bar sits over the hero. Below the fold, `#work` is a scannable bento: title plus one-line takeaway. Full notes, the MAE chart and source links open on expand. About, method, log and contact stay available as short panels.
+The desk bar is brand plus navigation. Below the fold, `#work` is a scannable bento: title plus one-line takeaway. Full notes, the MAE chart and source links open on expand.
 
-Phone is one column, tablet two columns, desktop a 12-column bento. Cards expand by tap, click, Enter or Space. Swipe and arrow keys move between cards.
+Phone is one column, tablet two columns, desktop a 12-column bento.
 
-## Particle field
+## Pond
 
-Original canvas 2D code. No Three.js, no image assets.
+Original canvas 2D code. No Three.js, no image assets, no copied reference source.
 
-- Desktop about 2600 particles. Tablet about 1500. Phone about 920.
-- Most particles are pixels; a few are ASCII marks.
-- Load: particles fly in and form the name. Idle: the form holds and flows.
-- Hover repels, drag tears, click/tap sends a shockwave, scroll breaks the sculpture.
+- Desktop six koi, tablet four, phone three.
+- Water is a sparse character field. Ripples use a two-buffer wave grid.
+- Each koi is a following spine with a tapering body, fins and a tail wake.
 - The loop pauses when the tab is hidden or the hero leaves the viewport.
-- `prefers-reduced-motion: reduce` draws the formed sculpture once.
-- Knobs live at the top of `assets/field.js`.
+- `prefers-reduced-motion: reduce` draws one still pond.
+- Knobs live at the top of `assets/pond.js`.
 
 ## Visual tokens
 
-- Desk `#070b10`, panel `#0e151d`, raised `#141d28`, line `#243140`.
-- Ink `#e6edf4`, body `#c3ced9`, muted `#8b9aab`.
-- Amber `#e0b15a`, data cyan `#6ec8c0`.
-- System sans for Chinese text, tabular monospace for measured values. No font requests.
-- Keep native links, visible focus, keyboard controls, chart announcements and reduced-motion support.
+Tokens live on `html[data-palette]`. System sans for Chinese text, tabular monospace for measured values. No font requests.
 
 ## Interaction notes
 
