@@ -34,8 +34,9 @@ Original canvas 2D code. No Three.js and no image assets. The koi outline and ch
 - [Luckmorecat/koi-ascii](https://github.com/Luckmorecat/koi-ascii) (MIT) and [i098/ascii-koi](https://github.com/i098/ascii-koi) (Apache-2.0): visual references for elongated bodies and flowing tails.
 
 - Desktop six koi, tablet four, phone three. Each fish picks a far point in the hero, turns at the edges, and wraps, so the pond fills the viewport.
+- The canvas follows the hero box. A ResizeObserver catches the late layout that htmlpreview and slow stylesheets can produce, so the fish are never left in a short top strip.
 - Water is a quiet character field. Ripples use a two-buffer wave grid.
-- Each koi is a 20-node spine with a travelling wave. Cells are classified as body, patch, fin, eye or barbel, then shaded by a light from the upper left.
+- Each koi is a 20-node spine with a travelling wave. The body is a slim taper with a distinct head, swept fins and a long notched tail. Cells are washed in skin or patch colour and etched with a brightness glyph.
 - The loop pauses when the tab is hidden or the hero leaves the viewport.
 - `prefers-reduced-motion: reduce` draws one still pond.
 - Knobs live at the top of `assets/pond.js`.
