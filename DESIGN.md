@@ -26,11 +26,16 @@ Phone is one column, tablet two columns, desktop a 12-column bento.
 
 ## Pond
 
-Original canvas 2D code. No Three.js, no image assets, no copied reference source.
+Original canvas 2D code. No Three.js and no image assets. The koi outline and character-grid shading follow the public method in these open-source ponds; the source here is written for this site.
 
-- Desktop six koi, tablet four, phone three, spaced across the pond.
+- [stqfdyr/ascii-pond](https://github.com/stqfdyr/ascii-pond) (MIT): spine projection, koi half-width, swept fins, notched tail, tile wash plus density glyphs.
+- [pursurer/ascii-koi](https://github.com/pursurer/ascii-koi) (MIT): the same spine raster, with markings pinned to body coordinates.
+- [stackedlol/ascii-sharks](https://github.com/stackedlol/ascii-sharks) (MIT) and [Ahmet-Dedeler/ascii-koi](https://github.com/Ahmet-Dedeler/ascii-koi) (MIT): shaded character cells, sparse glyphs on lit skin, dense glyphs in shadow.
+- [Luckmorecat/koi-ascii](https://github.com/Luckmorecat/koi-ascii) (MIT) and [i098/ascii-koi](https://github.com/i098/ascii-koi) (Apache-2.0): visual references for elongated bodies and flowing tails.
+
+- Desktop six koi, tablet four, phone three. Each fish picks a far point in the hero, turns at the edges, and wraps, so the pond fills the viewport.
 - Water is a quiet character field. Ripples use a two-buffer wave grid.
-- Each koi is drawn as ASCII characters on a following spine, with a tapering body, fins, markings and a forked tail.
+- Each koi is a 20-node spine with a travelling wave. Cells are classified as body, patch, fin, eye or barbel, then shaded by a light from the upper left.
 - The loop pauses when the tab is hidden or the hero leaves the viewport.
 - `prefers-reduced-motion: reduce` draws one still pond.
 - Knobs live at the top of `assets/pond.js`.

@@ -1,40 +1,57 @@
 'use strict';
 
-/* Original ASCII koi pond. Inspired by public ASCII-pond demos; no third-party code. */
+/*
+ * ASCII koi pond for the hero.
+ *
+ * Each koi is a following spine with a travelling body wave. Every character
+ * cell is projected onto that spine and classified against a smooth outline:
+ * blunt head, plump shoulders, narrow tail stalk, swept pectoral fins, and a
+ * forked tail that stays on the spine instead of a round cap past the tip.
+ * Covered cells are washed in skin or patch colour and etched with a glyph
+ * chosen by brightness.
+ *
+ * The outline, spine projection, and tile-plus-glyph shading follow the public
+ * method used by these MIT projects. This file is an original implementation
+ * for this site, not a copy of their source:
+ *   stqfdyr/ascii-pond, pursurer/ascii-koi,
+ *   stackedlol/ascii-sharks, Ahmet-Dedeler/ascii-koi,
+ *   Luckmorecat/koi-ascii.
+ * i098/ascii-koi (Apache-2.0) was a visual reference only.
+ */
 const POND = {
   palettes: {
     1: {
       desk: [12, 12, 12],
-      water: [92, 86, 76],
+      water: [86, 80, 72],
       ripple: [214, 204, 186],
-      ink: [236, 230, 218],
-      inkDim: [168, 160, 148],
-      accent: [206, 58, 44],
-      accentDim: [148, 40, 32],
+      skin: [[214, 206, 194], [236, 228, 216], [248, 242, 232]],
+      patch: [[168, 42, 32], [214, 68, 46], [236, 122, 78]],
+      fin: [196, 186, 172],
+      ink: [36, 32, 28],
       eye: [18, 16, 14],
-      mark: [236, 230, 218]
+      light: true
     },
     2: {
       desk: [10, 24, 20],
-      water: [72, 104, 88],
+      water: [70, 102, 86],
       ripple: [222, 204, 158],
-      ink: [244, 234, 210],
-      inkDim: [176, 164, 132],
-      accent: [214, 168, 74],
-      accentDim: [150, 112, 46],
-      eye: [12, 22, 18],
-      mark: [244, 234, 210]
+      skin: [[206, 194, 160], [230, 218, 184], [246, 236, 210]],
+      patch: [[156, 112, 36], [206, 156, 58], [232, 190, 96]],
+      fin: [188, 176, 140],
+      ink: [24, 32, 26],
+      eye: [12, 20, 16],
+      light: true
     },
     3: {
       desk: [246, 243, 236],
       water: [168, 160, 148],
       ripple: [78, 72, 64],
-      ink: [28, 26, 24],
-      inkDim: [92, 86, 78],
-      accent: [180, 35, 24],
-      accentDim: [122, 24, 16],
+      skin: [[108, 100, 92], [62, 56, 50], [32, 30, 28]],
+      patch: [[176, 58, 42], [196, 42, 28], [140, 28, 20]],
+      fin: [132, 124, 114],
+      ink: [250, 246, 238],
       eye: [246, 243, 236],
-      mark: [180, 35, 24]
+      light: false
     }
   }
 };
@@ -47,11 +64,16 @@ const POND = {
   const ctx = canvas.getContext('2d', { alpha: false });
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const switcher = document.querySelector('.palette-switch');
+  const SKIN_RAMP = ':;t%SX8#@';
+  const FIN_RAMP = '.:;~';
+  const NODES = 20;
+  const BODY_END = 0.74;
+  const SUB = [0.28, 0.28, 0.72, 0.28, 0.28, 0.72, 0.72, 0.72];
 
   let width = 0;
   let height = 0;
   let dpr = 1;
-  let cell = 9;
+  let cell = 7;
   let cols = 0;
   let rows = 0;
   let rippleA, rippleB;
@@ -65,6 +87,7 @@ const POND = {
   let scrollY = window.scrollY;
   let pointer = { x: 0, y: 0, down: false, inside: false, px: 0, py: 0 };
   let palette = readPalette();
+  const hit = { s: 0, dist: 0, v: 0, tx: 1, ty: 0, past: 0, ahead: 0, lateral: 0, sign: 1 };
 
   function readPalette() {
     const value = document.documentElement.getAttribute('data-palette') || '1';
@@ -82,22 +105,15 @@ const POND = {
   }
 
   function cellSize() {
-    if (window.innerWidth < 700) return 8;
-    if (window.innerWidth < 1100) return 9;
-    return 10;
+    if (window.innerWidth < 700) return 6;
+    return 7;
   }
 
   function fishLength() {
-    if (window.innerWidth < 700) return 128;
-    if (window.innerWidth < 1100) return 176;
-    return 214;
-  }
-
-  function swimBand() {
-    return {
-      top: height * 0.12,
-      bottom: height * (window.innerWidth < 700 ? 0.64 : 0.7)
-    };
+    const span = Math.min(width || window.innerWidth, height || window.innerHeight);
+    if (window.innerWidth < 700) return Math.max(196, Math.min(240, span * 0.5));
+    if (window.innerWidth < 1100) return Math.max(230, Math.min(300, span * 0.38));
+    return Math.max(268, Math.min(360, span * 0.4));
   }
 
   function allocRipple() {
@@ -141,61 +157,92 @@ const POND = {
   function spawnSlots(n) {
     if (n === 3) {
       return [
-        { x: 0.22, y: 0.22, a: 0.18 },
-        { x: 0.72, y: 0.34, a: Math.PI - 0.22 },
-        { x: 0.38, y: 0.56, a: 0.08 }
+        { x: 0.2, y: 0.18, a: 0.4 },
+        { x: 0.78, y: 0.48, a: Math.PI - 0.35 },
+        { x: 0.32, y: 0.78, a: -0.3 }
       ];
     }
     if (n === 4) {
       return [
-        { x: 0.18, y: 0.22, a: 0.2 },
-        { x: 0.72, y: 0.2, a: Math.PI - 0.15 },
-        { x: 0.28, y: 0.54, a: -0.1 },
-        { x: 0.76, y: 0.52, a: Math.PI + 0.12 }
+        { x: 0.16, y: 0.16, a: 0.32 },
+        { x: 0.8, y: 0.3, a: Math.PI - 0.22 },
+        { x: 0.24, y: 0.64, a: -0.38 },
+        { x: 0.72, y: 0.82, a: Math.PI + 0.28 }
       ];
     }
     return [
-      { x: 0.16, y: 0.2, a: 0.12 },
-      { x: 0.48, y: 0.16, a: Math.PI - 0.08 },
-      { x: 0.82, y: 0.24, a: Math.PI + 0.18 },
-      { x: 0.2, y: 0.5, a: -0.16 },
-      { x: 0.52, y: 0.56, a: 0.06 },
-      { x: 0.8, y: 0.48, a: Math.PI - 0.2 }
+      { x: 0.14, y: 0.14, a: 0.3 },
+      { x: 0.5, y: 0.2, a: Math.PI - 0.16 },
+      { x: 0.86, y: 0.4, a: Math.PI + 0.32 },
+      { x: 0.18, y: 0.58, a: -0.42 },
+      { x: 0.56, y: 0.72, a: 0.18 },
+      { x: 0.82, y: 0.86, a: Math.PI - 0.34 }
     ];
   }
 
   function makeFish(i, n) {
     const slot = spawnSlots(n)[i];
-    const length = fishLength() + (i % 3) * 10;
-    const segs = 20;
+    const length = fishLength() * (0.88 + (i % 3) * 0.07);
     const angle = slot.a;
     const x = width * slot.x;
     const y = height * slot.y;
-    const spine = [];
-    for (let s = 0; s < segs; s++) {
-      spine.push({
-        x: x - Math.cos(angle) * s * (length / segs),
-        y: y - Math.sin(angle) * s * (length / segs)
-      });
+    const nodes = new Float32Array(NODES * 2);
+    const spine = new Float32Array(NODES * 2);
+    const arc = new Float32Array(NODES);
+    for (let s = 0; s < NODES; s++) {
+      nodes[s * 2] = x - Math.cos(angle) * s * (length / (NODES - 1));
+      nodes[s * 2 + 1] = y - Math.sin(angle) * s * (length / (NODES - 1));
     }
     return {
       x, y, angle,
-      speed: 28 + (i % 3) * 4,
-      cruise: 28 + (i % 3) * 4,
+      speed: 40 + (i % 3) * 6,
+      cruise: 40 + (i % 3) * 6,
       turn: 0.55 + (i % 4) * 0.08,
       length,
-      segs,
+      nodes,
       spine,
+      arc,
+      arcTotal: length,
       phase: i * 0.9,
+      finPhase: i * 1.3,
       scatter: 0,
-      accent: i === 0,
       wander: i * 1.7,
-      spots: [
-        { s: 0.26, a: 0.015, r: 0.085 },
-        { s: 0.46, a: -0.02, r: 0.07 },
-        { s: 0.62, a: 0.018, r: 0.055 }
-      ]
+      goalX: x,
+      goalY: y,
+      goalT: 1.2 + i * 0.4,
+      kind: i === 0 ? 'accent' : i % 2 ? 'kohaku' : 'pale',
+      id: i + 3,
+      patches: markings(i + 3, i === 0 ? 'accent' : i % 2 ? 'kohaku' : 'pale')
     };
+  }
+
+  function markings(id, kind) {
+    if (kind === 'pale') return [];
+    if (kind === 'accent') {
+      return [
+        { s: 0.12, v: 0, rs: 0.08, rv: 0.1 },
+        { s: 0.34, v: 0.01, rs: 0.09, rv: 0.07 },
+        { s: 0.56, v: -0.015, rs: 0.08, rv: 0.06 }
+      ];
+    }
+    const red = [];
+    if (hash(id, 1) < 0.85) red.push({ s: 0.1, v: (hash(id, 2) - 0.5) * 0.03, rs: 0.055, rv: 0.1 });
+    const saddles = 2 + Math.floor(hash(id, 3) * 2);
+    for (let j = 0; j < saddles; j++) {
+      const span = 0.42 / saddles;
+      red.push({
+        s: 0.26 + span * (j + 0.5),
+        v: (hash(id, 10 + j) - 0.5) * 0.04,
+        rs: span * 0.38,
+        rv: 0.085
+      });
+    }
+    return red;
+  }
+
+  function hash(a, b) {
+    const n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
+    return n - Math.floor(n);
   }
 
   function seedFish() {
@@ -217,73 +264,103 @@ const POND = {
     });
   }
 
+  function shiftFish(item, dx, dy) {
+    item.x += dx;
+    item.y += dy;
+    item.goalX += dx;
+    item.goalY += dy;
+    for (let s = 0; s < NODES; s++) {
+      item.nodes[s * 2] += dx;
+      item.nodes[s * 2 + 1] += dy;
+      item.spine[s * 2] += dx;
+      item.spine[s * 2 + 1] += dy;
+    }
+  }
+
+  function wrapFish(item) {
+    const pad = item.length * 0.62;
+    let dx = 0;
+    let dy = 0;
+    if (item.x < -pad) dx = width + pad * 1.35;
+    else if (item.x > width + pad) dx = -(width + pad * 1.35);
+    if (item.y < -pad) dy = height + pad * 1.35;
+    else if (item.y > height + pad) dy = -(height + pad * 1.35);
+    if (dx || dy) shiftFish(item, dx, dy);
+  }
+
+  function pickGoal(item) {
+    const reach = Math.min(width, height) * (0.42 + hash(item.id, time + item.wander) * 0.28);
+    const swing = (hash(item.id + 4, item.wander) - 0.5) * 1.1;
+    const heading = item.angle + swing;
+    item.goalX = Math.max(width * 0.08, Math.min(width * 0.92, item.x + Math.cos(heading) * reach));
+    item.goalY = Math.max(height * 0.08, Math.min(height * 0.92, item.y + Math.sin(heading) * reach));
+    item.goalT = 3.8 + hash(item.id, item.wander) * 2.8;
+  }
+
   function stepFish(dt) {
     const frames = dt * 60;
-    const band = swimBand();
     fish.forEach(item => {
       item.wander += dt;
-      item.phase += dt * (5.2 + item.speed * 0.03);
+      item.phase += dt * (4.4 + item.speed * 0.03);
+      item.finPhase += dt * 2.3;
+      item.goalT -= dt;
+      if (item.goalT <= 0) pickGoal(item);
+
       if (item.scatter > 0) {
         item.scatter -= dt;
-        item.speed += (item.cruise * 1.55 - item.speed) * 0.04;
+        item.speed += (item.cruise * 1.45 - item.speed) * 0.04;
       } else {
         item.speed += (item.cruise - item.speed) * 0.03;
-        item.angle += Math.sin(item.wander * item.turn) * 0.012 * frames;
+        const desired = Math.atan2(item.goalY - item.y, item.goalX - item.x);
+        item.angle = lerpAngle(item.angle, desired, 0.012 * frames);
+        item.angle += Math.sin(item.wander * item.turn) * 0.006 * frames;
       }
 
       if (pointer.inside) {
         const dx = item.x - pointer.x;
         const dy = item.y - pointer.y;
         const dist = Math.hypot(dx, dy) || 1;
-        const reach = pointer.down ? 190 : 140;
+        const reach = pointer.down ? 200 : 140;
         if (dist < reach) {
-          const away = Math.atan2(dy, dx);
-          item.angle = lerpAngle(item.angle, away, 0.12);
-          item.speed = Math.max(item.speed, item.cruise * (pointer.down ? 2.1 : 1.35));
-          item.scatter = Math.max(item.scatter, pointer.down ? 0.8 : 0.3);
+          item.angle = lerpAngle(item.angle, Math.atan2(dy, dx), 0.12);
+          item.speed = Math.max(item.speed, item.cruise * (pointer.down ? 2.1 : 1.3));
+          item.scatter = Math.max(item.scatter, pointer.down ? 0.8 : 0.28);
         }
       }
 
-      const margin = Math.max(56, item.length * 0.28);
-      if (item.x < margin) item.angle = lerpAngle(item.angle, 0, 0.1 * frames);
-      if (item.x > width - margin) item.angle = lerpAngle(item.angle, Math.PI, 0.1 * frames);
-      if (item.y < band.top) item.angle = lerpAngle(item.angle, Math.PI / 2, 0.09 * frames);
-      if (item.y > band.bottom) item.angle = lerpAngle(item.angle, -Math.PI / 2, 0.09 * frames);
+      const margin = item.length * 0.18;
+      if (item.x < margin) item.angle = lerpAngle(item.angle, 0, 0.028 * frames);
+      if (item.x > width - margin) item.angle = lerpAngle(item.angle, Math.PI, 0.028 * frames);
+      if (item.y < margin) item.angle = lerpAngle(item.angle, Math.PI / 2, 0.028 * frames);
+      if (item.y > height - margin) item.angle = lerpAngle(item.angle, -Math.PI / 2, 0.028 * frames);
 
       fish.forEach(other => {
         if (other === item) return;
         const dx = item.x - other.x;
         const dy = item.y - other.y;
         const dist = Math.hypot(dx, dy) || 1;
-        const gap = (item.length + other.length) * 0.42;
-        if (dist < gap) {
-          item.angle = lerpAngle(item.angle, Math.atan2(dy, dx), 0.08 * frames);
-          const push = (gap - dist) * 0.08;
-          item.x += dx / dist * push;
-          item.y += dy / dist * push;
-        }
+        const gap = (item.length + other.length) * 0.34;
+        if (dist < gap) item.angle = lerpAngle(item.angle, Math.atan2(dy, dx), 0.022 * frames);
       });
 
       item.x += Math.cos(item.angle) * item.speed * dt;
       item.y += Math.sin(item.angle) * item.speed * dt;
-      item.x = Math.max(18, Math.min(width - 18, item.x));
-      item.y = Math.max(18, Math.min(height - 18, item.y));
+      wrapFish(item);
 
-      item.spine[0].x = item.x;
-      item.spine[0].y = item.y;
-      const gap = item.length / item.segs;
-      for (let s = 1; s < item.segs; s++) {
-        const prev = item.spine[s - 1];
-        const cur = item.spine[s];
-        const dx = cur.x - prev.x;
-        const dy = cur.y - prev.y;
+      item.nodes[0] = item.x;
+      item.nodes[1] = item.y;
+      const gap = item.length / (NODES - 1);
+      for (let s = 1; s < NODES; s++) {
+        const px = item.nodes[(s - 1) * 2];
+        const py = item.nodes[(s - 1) * 2 + 1];
+        const dx = item.nodes[s * 2] - px;
+        const dy = item.nodes[s * 2 + 1] - py;
         const dist = Math.hypot(dx, dy) || 1;
-        cur.x = prev.x + dx / dist * gap;
-        cur.y = prev.y + dy / dist * gap;
+        item.nodes[s * 2] = px + dx / dist * gap;
+        item.nodes[s * 2 + 1] = py + dy / dist * gap;
       }
 
-      const tail = item.spine[item.segs - 1];
-      dropRipple(tail.x, tail.y, 11);
+      dropRipple(item.nodes[(NODES - 1) * 2], item.nodes[(NODES - 1) * 2 + 1], 8);
     });
   }
 
@@ -297,164 +374,279 @@ const POND = {
     return t * t * (3 - 2 * t);
   }
 
-  function halfWidth(s, length) {
-    if (s < 0.08) return length * 0.034 + length * 0.086 * smoothstep(0, 0.08, s);
-    if (s < 0.24) return length * (0.12 + 0.038 * smoothstep(0.08, 0.24, s));
-    if (s < 0.72) return length * (0.158 - 0.108 * smoothstep(0.24, 0.72, s));
-    if (s < 0.84) return length * (0.05 - 0.014 * smoothstep(0.72, 0.84, s));
-    return length * (0.036 + 0.13 * Math.pow(smoothstep(0.84, 1, s), 0.7));
+  function mix(a, b, t) {
+    return [
+      a[0] + (b[0] - a[0]) * t,
+      a[1] + (b[1] - a[1]) * t,
+      a[2] + (b[2] - a[2]) * t
+    ];
   }
 
-  function pose(item, s) {
-    const f = s * (item.segs - 1);
-    const i = Math.min(item.segs - 2, Math.floor(f));
-    const u = f - i;
-    const a = item.spine[i];
-    const b = item.spine[i + 1];
-    const x = a.x + (b.x - a.x) * u;
-    const y = a.y + (b.y - a.y) * u;
-    const ang = Math.atan2(b.y - a.y, b.x - a.x);
-    const sway = Math.sin(item.phase - s * 4.8) * item.length * 0.028 * s;
-    return {
-      x: x + Math.cos(ang + Math.PI / 2) * sway,
-      y: y + Math.sin(ang + Math.PI / 2) * sway,
-      ang
-    };
+  function tone(stops, shade) {
+    const t = Math.max(0, Math.min(1, shade));
+    return t < 0.5 ? mix(stops[0], stops[1], t * 2) : mix(stops[1], stops[2], (t - 0.5) * 2);
+  }
+
+  /* Top-down half width: blunt round head, plump shoulders, narrow tail stalk. */
+  function halfWidth(s) {
+    if (s < 0.12) return 0.108 * Math.pow(Math.sin((s / 0.12) * Math.PI / 2), 0.55);
+    if (s < 0.3) return 0.108 + 0.024 * smoothstep(0.12, 0.3, s);
+    return 0.03 + 0.102 * (1 - smoothstep(0.3, BODY_END, s));
+  }
+
+  /* Butterfly tail fans out from the stalk; the trailing edge is notched. */
+  function tailHalfWidth(s) {
+    return 0.03 + 0.168 * Math.pow(smoothstep(0.68, 1, s), 0.78);
+  }
+
+  function inFin(s, a, rootS, reach, finWidth, angle) {
+    const rootA = halfWidth(rootS) * 0.82;
+    const du = s - rootS;
+    const da = a - rootA;
+    const cosA = Math.cos(angle);
+    const sinA = Math.sin(angle);
+    const along = du * cosA + da * sinA - reach;
+    const perp = -du * sinA + da * cosA;
+    return (along / reach) * (along / reach) + (perp / finWidth) * (perp / finWidth) <= 1;
+  }
+
+  function buildSpine(item) {
+    const L = item.length;
+    const swim = Math.max(0.55, Math.min(1.45, item.speed / 40));
+    for (let n = 0; n < NODES; n++) {
+      const s = n / (NODES - 1);
+      const a = Math.max(0, n - 1);
+      const b = Math.min(NODES - 1, n + 1);
+      let tx = item.nodes[a * 2] - item.nodes[b * 2];
+      let ty = item.nodes[a * 2 + 1] - item.nodes[b * 2 + 1];
+      const tl = Math.hypot(tx, ty) || 1;
+      tx /= tl;
+      ty /= tl;
+      const trail = 1 + 0.22 * smoothstep(0.68, 1, s);
+      const amp = L * 0.046 * (0.05 + 0.95 * Math.pow(s, 1.9)) * swim * trail;
+      const off = amp * Math.sin(item.phase - s * 4.4);
+      item.spine[n * 2] = item.nodes[n * 2] - ty * off;
+      item.spine[n * 2 + 1] = item.nodes[n * 2 + 1] + tx * off;
+    }
+    item.arc[0] = 0;
+    for (let n = 1; n < NODES; n++) {
+      item.arc[n] = item.arc[n - 1] + Math.hypot(
+        item.spine[n * 2] - item.spine[(n - 1) * 2],
+        item.spine[n * 2 + 1] - item.spine[(n - 1) * 2 + 1]
+      );
+    }
+    item.arcTotal = item.arc[NODES - 1] || 1;
+  }
+
+  function project(item, px, py) {
+    let best = Infinity;
+    let seg = 0;
+    let u = 0;
+    let raw = 0;
+    let sx = 1;
+    let sy = 0;
+    for (let n = 0; n < NODES - 1; n++) {
+      const ax = item.spine[n * 2];
+      const ay = item.spine[n * 2 + 1];
+      const dx = item.spine[(n + 1) * 2] - ax;
+      const dy = item.spine[(n + 1) * 2 + 1] - ay;
+      const len2 = dx * dx + dy * dy || 1;
+      const r = ((px - ax) * dx + (py - ay) * dy) / len2;
+      const c = Math.max(0, Math.min(1, r));
+      const qx = px - ax - dx * c;
+      const qy = py - ay - dy * c;
+      const d2 = qx * qx + qy * qy;
+      if (d2 < best) {
+        best = d2;
+        seg = n;
+        u = c;
+        raw = r;
+        sx = dx;
+        sy = dy;
+      }
+    }
+    const len = Math.hypot(sx, sy) || 1;
+    const dist = Math.sqrt(best);
+    const sign = sx * (py - item.spine[seg * 2 + 1]) - sy * (px - item.spine[seg * 2]) >= 0 ? 1 : -1;
+    hit.s = (item.arc[seg] + u * len) / item.arcTotal;
+    hit.dist = dist;
+    hit.v = dist * sign;
+    hit.tx = sx / len;
+    hit.ty = sy / len;
+    hit.sign = sign;
+    hit.past = seg === NODES - 2 && raw > 1 ? (raw - 1) * len : 0;
+    hit.ahead = seg === 0 && raw < 0 ? -raw * len : 0;
+    hit.lateral = Math.abs(sx * (py - item.spine[seg * 2 + 1]) - sy * (px - item.spine[seg * 2])) / len;
+    return hit;
+  }
+
+  function inPatch(item, s, vn) {
+    const marks = item.patches;
+    for (let i = 0; i < marks.length; i++) {
+      const p = marks[i];
+      const ds = (s - p.s) / p.rs;
+      const dv = (vn - p.v) / p.rv;
+      if (ds * ds + dv * dv < 1) return true;
+    }
+    return false;
   }
 
   function classify(item, px, py) {
-    let best = null;
-    const samples = 32;
-    let prev = pose(item, 0);
-    for (let i = 1; i <= samples; i++) {
-      const next = pose(item, i / samples);
-      const vx = next.x - prev.x;
-      const vy = next.y - prev.y;
-      const len2 = vx * vx + vy * vy || 1;
-      let u = ((px - prev.x) * vx + (py - prev.y) * vy) / len2;
-      u = Math.max(0, Math.min(1, u));
-      const qx = prev.x + vx * u;
-      const qy = prev.y + vy * u;
-      const dx = px - qx;
-      const dy = py - qy;
-      const dist = Math.hypot(dx, dy);
-      const ang = Math.atan2(vy, vx);
-      const across = -dx * Math.sin(ang) + dy * Math.cos(ang);
-      const s = ((i - 1) + u) / samples;
-      if (!best || dist < best.dist) best = { s, across, dist, ang };
-      prev = next;
-    }
-    if (!best) return null;
-
-    const hw = halfWidth(best.s, item.length);
-    const tailFork = best.s > 0.9 && Math.abs(best.across) < item.length * 0.028;
-    if (best.dist <= hw && !tailFork) {
-      const edge = best.dist / Math.max(hw, 1);
-      let mark = false;
-      for (let m = 0; m < item.spots.length; m++) {
-        const spot = item.spots[m];
-        const ds = (best.s - spot.s) / spot.r;
-        const da = (best.across / item.length - spot.a) / (spot.r * 0.9);
-        if (ds * ds + da * da < 1) mark = true;
+    const sample = project(item, px, py);
+    const L = item.length;
+    const s = sample.s;
+    const a = sample.dist / L;
+    const vn = sample.v / L;
+    if (sample.ahead > 0) {
+      if (sample.ahead < L * 0.045 && Math.abs(sample.lateral / L - (0.04 + sample.ahead / L * 0.7)) < 0.014) {
+        return { kind: 'barbel', shade: 0.45, s: 0 };
       }
-      const eye = best.s > 0.06 && best.s < 0.13 && Math.abs(Math.abs(best.across) - hw * 0.38) < item.length * 0.018;
-      return { kind: eye ? 'eye' : mark ? 'mark' : 'body', edge, s: best.s, across: best.across };
+      return null;
     }
-
-    if (best.s > 0.2 && best.s < 0.4) {
-      const finReach = item.length * 0.12;
-      if (best.dist > hw * 0.72 && best.dist < hw + finReach && Math.abs(best.across) > hw * 0.55) {
-        return { kind: 'fin', edge: 0.7, s: best.s, across: best.across };
+    const w = halfWidth(s);
+    if (s <= BODY_END && a <= w) {
+      const across = a / (w || 1);
+      if (s > 0.055 && s < 0.098 && across > 0.48 && across < 0.84) {
+        return { kind: 'eye', shade: 0.1, s, across };
       }
+      const nx = -sample.ty * sample.sign;
+      const ny = sample.tx * sample.sign;
+      const facing = (nx * -0.6 + ny * -0.8) * across;
+      let shade = 0.28 + 0.5 * Math.sqrt(Math.max(0, 1 - across * across)) + 0.18 * facing;
+      if (s > 0.14 && s < 0.58 && across < 0.28) shade += 0.08 * (1 - across / 0.28);
+      if (s < 0.04) shade = Math.max(shade, 0.78);
+      const edge = across > 0.9 || s > BODY_END - 0.02;
+      return {
+        kind: !edge && inPatch(item, s, vn) ? 'patch' : 'body',
+        shade: Math.max(0.12, Math.min(1, shade)),
+        s,
+        across
+      };
+    }
+    if (s > 0.68 && sample.past <= 0) {
+      const tw = tailHalfWidth(s);
+      if (a <= tw && s <= 0.86 + 0.14 * (a / (tw || 1))) {
+        return { kind: 'fin', shade: 0.4 + 0.28 * (1 - a / (tw || 1)), s };
+      }
+    }
+    const flare = 1 + 0.12 * Math.sin(item.finPhase);
+    const side = sample.sign;
+    if (
+      inFin(s, a, 0.2, 0.092 * flare, 0.042, 0.92 + side * 0.05) ||
+      inFin(s, a, 0.47, 0.046, 0.02, 0.78)
+    ) {
+      return { kind: 'fin', shade: 0.42, s };
     }
     return null;
   }
 
   function fishBounds(item) {
-    let minX = item.x;
-    let maxX = item.x;
-    let minY = item.y;
-    let maxY = item.y;
-    for (let s = 0; s < item.segs; s++) {
-      minX = Math.min(minX, item.spine[s].x);
-      maxX = Math.max(maxX, item.spine[s].x);
-      minY = Math.min(minY, item.spine[s].y);
-      maxY = Math.max(maxY, item.spine[s].y);
+    let minX = item.spine[0];
+    let maxX = item.spine[0];
+    let minY = item.spine[1];
+    let maxY = item.spine[1];
+    for (let s = 1; s < NODES; s++) {
+      minX = Math.min(minX, item.spine[s * 2]);
+      maxX = Math.max(maxX, item.spine[s * 2]);
+      minY = Math.min(minY, item.spine[s * 2 + 1]);
+      maxY = Math.max(maxY, item.spine[s * 2 + 1]);
     }
-    const pad = item.length * 0.3;
+    const pad = item.length * 0.26;
     return {
-      minX: Math.max(0, Math.floor((minX - pad) / cell)),
-      maxX: Math.min(cols - 1, Math.ceil((maxX + pad) / cell)),
-      minY: Math.max(0, Math.floor((minY - pad) / cell)),
-      maxY: Math.min(rows - 1, Math.ceil((maxY + pad) / cell))
+      minC: Math.max(0, Math.floor((minX - pad) / cell)),
+      maxC: Math.min(cols - 1, Math.ceil((maxX + pad) / cell)),
+      minR: Math.max(0, Math.floor((minY - pad) / cell)),
+      maxR: Math.min(rows - 1, Math.ceil((maxY + pad) / cell))
     };
   }
 
-  function glyph(px, py, color, alpha, ch) {
-    ctx.fillStyle = 'rgba(' + color.join(',') + ',' + alpha + ')';
-    ctx.fillText(ch, px, py);
+  function paintCell(c, r, rgb, alpha, glyph, ink, inkAlpha) {
+    const x = c * cell;
+    const y = r * cell;
+    if (alpha > 0.02) {
+      ctx.fillStyle = 'rgba(' + rgb.map(v => Math.round(v)).join(',') + ',' + alpha + ')';
+      ctx.fillRect(x + 0.4, y + 0.4, cell - 0.8, cell - 0.8);
+    }
+    if (glyph) {
+      ctx.fillStyle = 'rgba(' + ink.join(',') + ',' + inkAlpha + ')';
+      ctx.fillText(glyph, x + cell * 0.5, y + cell * 0.5);
+    }
   }
 
-  function bodyChar(hit) {
-    if (hit.edge > 0.82) return ':';
-    if (hit.s < 0.08) return '*';
-    if (hit.s > 0.86) return '#';
-    return hit.edge > 0.55 ? '*' : '#';
+  function paintFish(item, pal) {
+    buildSpine(item);
+    const box = fishBounds(item);
+    for (let r = box.minR; r <= box.maxR; r++) {
+      for (let c = box.minC; c <= box.maxC; c++) {
+        const x = c * cell;
+        const y = r * cell;
+        let found = classify(item, x + cell * 0.5, y + cell * 0.5);
+        let hits = found ? 1 : 0;
+        if (!found || (found.kind !== 'fin' && found.across > 0.72)) {
+          for (let q = 0; q < SUB.length; q += 2) {
+            const extra = classify(item, x + SUB[q] * cell, y + SUB[q + 1] * cell);
+            if (!extra) continue;
+            if (!found) found = extra;
+            hits++;
+          }
+        } else {
+          hits = 5;
+        }
+        if (!found || hits === 0) continue;
+        const coverage = Math.min(1, hits / 5);
+        if (found.kind === 'eye') {
+          paintCell(c, r, pal.eye, 0.95, 'o', pal.light ? pal.skin[2] : pal.desk, 0.9);
+          continue;
+        }
+        if (found.kind === 'barbel') {
+          paintCell(c, r, pal.fin, 0.35, '-', pal.ink, 0.55);
+          continue;
+        }
+        if (found.kind === 'fin') {
+          const rgb = mix(pal.desk, pal.fin, 0.55 + found.shade * 0.3);
+          const gi = Math.max(0, Math.min(FIN_RAMP.length - 1, Math.round((1 - found.shade) * (FIN_RAMP.length - 1))));
+          paintCell(c, r, rgb, 0.42 * coverage, hits >= 3 ? FIN_RAMP[gi] : '.', pal.ink, 0.4 * coverage);
+          continue;
+        }
+        const stops = found.kind === 'patch' ? pal.patch : pal.skin;
+        const rgb = tone(stops, found.shade);
+        const gi = Math.max(0, Math.min(SKIN_RAMP.length - 1, Math.round((1 - found.shade) * (SKIN_RAMP.length - 1))));
+        const glyph = coverage >= 0.6 ? SKIN_RAMP[gi] : '.';
+        const inkAlpha = (found.kind === 'patch' ? 0.62 : 0.48) * coverage;
+        paintCell(c, r, rgb, (coverage >= 0.6 ? 0.94 : 0.5) * coverage, glyph, pal.ink, inkAlpha);
+      }
+    }
   }
 
   function paint(staticFrame) {
     const pal = colors();
     ctx.fillStyle = 'rgb(' + pal.desk.join(',') + ')';
     ctx.fillRect(0, 0, width, height);
-    ctx.font = '600 ' + Math.max(9, cell - 1) + 'px ui-monospace,Consolas,monospace';
+    ctx.font = '600 ' + Math.max(7, cell - 1) + 'px ui-monospace,Consolas,monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
-    const parallax = staticFrame ? 0 : scrollY * 0.12;
+    const parallax = staticFrame ? 0 : scrollY * 0.08;
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
         const px = c * cell + cell * 0.5;
-        const py = r * cell + cell * 0.5 + (parallax % cell) * 0.15;
+        const py = r * cell + cell * 0.5;
         const ripple = Math.abs(rippleA[idx(c, r)]);
         if (ripple > 6) {
           const alpha = Math.min(0.85, 0.28 + ripple / 140);
-          glyph(px, py, pal.ripple, alpha, ripple > 36 ? 'O' : ripple > 16 ? 'o' : '~');
+          ctx.fillStyle = 'rgba(' + pal.ripple.join(',') + ',' + alpha + ')';
+          ctx.fillText(ripple > 36 ? 'O' : ripple > 16 ? 'o' : '~', px, py);
           continue;
         }
-        const wave = Math.sin(c * 0.27 + time * 0.45 + parallax * 0.015) + Math.cos(r * 0.21 - time * 0.28);
-        if (wave > 1.42) {
-          glyph(px, py, pal.water, wave > 1.7 ? 0.34 : 0.16, wave > 1.74 ? '~' : '·');
+        const wave = Math.sin(c * 0.27 + time * 0.4 + parallax * 0.012) + Math.cos(r * 0.21 - time * 0.26);
+        if (wave > 1.52) {
+          ctx.fillStyle = 'rgba(' + pal.water.join(',') + ',' + (wave > 1.74 ? 0.28 : 0.14) + ')';
+          ctx.fillText(wave > 1.78 ? '~' : '·', px, py);
         }
       }
     }
 
-    fish.forEach(item => {
-      const box = fishBounds(item);
-      for (let r = box.minY; r <= box.maxY; r++) {
-        for (let c = box.minX; c <= box.maxX; c++) {
-          const px = c * cell + cell * 0.5;
-          const py = r * cell + cell * 0.5 - parallax * 0.06;
-          const hit = classify(item, px, py + parallax * 0.06);
-          if (!hit) continue;
-          if (hit.kind === 'eye') {
-            glyph(px, py, pal.eye, 0.95, '•');
-            continue;
-          }
-          if (hit.kind === 'fin') {
-            glyph(px, py, item.accent ? pal.accentDim : pal.inkDim, 0.8, '~');
-            continue;
-          }
-          if (hit.kind === 'mark') {
-            glyph(px, py, item.accent ? pal.mark : pal.accent, 0.96, hit.edge > 0.7 ? '*' : '#');
-            continue;
-          }
-          const tone = item.accent
-            ? (hit.edge > 0.7 ? pal.accentDim : pal.accent)
-            : (hit.edge > 0.7 ? pal.inkDim : pal.ink);
-          glyph(px, py, tone, 0.96, bodyChar(hit));
-        }
-      }
-    });
+    fish.forEach(item => paintFish(item, pal));
   }
 
   function resize() {
@@ -472,7 +664,7 @@ const POND = {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     allocRipple();
     seedFish();
-    dropRipple(width * 0.5, height * 0.34, 160);
+    dropRipple(width * 0.48, height * 0.4, 150);
     if (reduceMotion.matches) paint(true);
   }
 
@@ -523,7 +715,7 @@ const POND = {
     pointer.x = pointer.px = point.x;
     pointer.y = pointer.py = point.y;
     dropRipple(point.x, point.y, 340);
-    scatterFrom(point.x, point.y, 240, 0.75);
+    scatterFrom(point.x, point.y, 250, 0.75);
     canvas.setPointerCapture(event.pointerId);
     start();
   });
