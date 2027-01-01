@@ -28,9 +28,9 @@ Phone is one column, tablet two columns, desktop a 12-column bento.
 
 Original canvas 2D code. No Three.js, no image assets, no copied reference source.
 
-- Desktop six koi, tablet four, phone three.
-- Water is a sparse character field. Ripples use a two-buffer wave grid.
-- Each koi is a following spine with a tapering body, fins and a tail wake.
+- Desktop six koi, tablet four, phone three, spaced across the pond.
+- Water is a quiet character field. Ripples use a two-buffer wave grid.
+- Each koi is drawn as ASCII characters on a following spine, with a tapering body, fins, markings and a forked tail.
 - The loop pauses when the tab is hidden or the hero leaves the viewport.
 - `prefers-reduced-motion: reduce` draws one still pond.
 - Knobs live at the top of `assets/pond.js`.

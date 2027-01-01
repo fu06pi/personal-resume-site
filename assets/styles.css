@@ -17,18 +17,18 @@ html[data-palette="1"] {
   --chart: #6a6258;
 }
 html[data-palette="2"] {
-  --desk: #0d1a16;
-  --panel: #13241e;
-  --raised: #1a2e26;
+  --desk: #0a1814;
+  --panel: #12241e;
+  --raised: #183028;
   --line: #2c463b;
   --ink: #f4ead4;
   --body: #ddd2b8;
   --muted: #9aab9e;
-  --accent: #c6a15b;
+  --accent: #d6a84a;
   --accent-2: #e8d7b0;
   --on-accent: #142019;
-  --bar: rgba(13, 26, 22, .8);
-  --hero-fade: rgba(13, 26, 22, .92);
+  --bar: rgba(10, 24, 20, .8);
+  --hero-fade: rgba(10, 24, 20, .92);
   --select: #2a3d32;
   --chart: #6d8a78;
 }
