@@ -86,7 +86,7 @@ const POND = {
   }
 
   function fishLength() {
-    if (window.innerWidth < 700) return 128;
+    if (window.innerWidth < 700) return 112;
     if (window.innerWidth < 1100) return 156;
     return 188;
   }
@@ -132,9 +132,9 @@ const POND = {
   function makeFish(i, n) {
     const length = fishLength() + (i % 3) * 12;
     const segs = 18;
-    const angle = -0.4 + (i / n) * Math.PI * 1.6;
-    const x = width * (0.16 + (i % 3) * 0.3);
-    const y = height * (0.2 + Math.floor(i / 3) * 0.28 + (i % 2) * 0.06);
+    const angle = -0.55 + (i / Math.max(n - 1, 1)) * Math.PI * 1.35;
+    const x = width * (0.18 + (i % 3) * 0.3);
+    const y = height * (0.22 + Math.floor(i / 3) * 0.26);
     const spine = [];
     for (let s = 0; s < segs; s++) {
       spine.push({
@@ -208,10 +208,21 @@ const POND = {
       }
 
       const margin = 48;
-      if (item.x < margin) item.angle += 0.055 * frames;
-      if (item.x > width - margin) item.angle -= 0.055 * frames;
-      if (item.y < margin) item.angle += 0.05 * frames;
-      if (item.y > height * 0.78) item.angle -= 0.045 * frames;
+      const floor = height * 0.72;
+      if (item.x < margin) item.angle = lerpAngle(item.angle, 0, 0.08 * frames);
+      if (item.x > width - margin) item.angle = lerpAngle(item.angle, Math.PI, 0.08 * frames);
+      if (item.y < margin) item.angle = lerpAngle(item.angle, Math.PI / 2, 0.08 * frames);
+      if (item.y > floor) item.angle = lerpAngle(item.angle, -Math.PI / 2, 0.08 * frames);
+
+      fish.forEach(other => {
+        if (other === item) return;
+        const dx = item.x - other.x;
+        const dy = item.y - other.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        if (dist < item.length * 0.72) {
+          item.angle = lerpAngle(item.angle, Math.atan2(dy, dx), 0.05 * frames);
+        }
+      });
 
       item.x += Math.cos(item.angle) * item.speed * dt;
       item.y += Math.sin(item.angle) * item.speed * dt;
@@ -234,6 +245,11 @@ const POND = {
       const tail = item.spine[item.segs - 1];
       dropRipple(tail.x, tail.y, 14);
     });
+  }
+
+  function lerpAngle(from, to, t) {
+    const diff = Math.atan2(Math.sin(to - from), Math.cos(to - from));
+    return from + diff * Math.min(1, t);
   }
 
   function smoothstep(a, b, x) {
