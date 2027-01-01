@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>藍振虔 Chain Lan ｜ 市場筆記</title>
   <meta name="description" content="藍振虔，實踐大學財務金融學系。這裡收錄我對台股盤前預測、記憶體產業財報和交易策略的研究，也記下我為什麼放棄一些做法。">
-  <meta name="theme-color" content="#faf9f4">
+  <meta name="theme-color" content="#070b10">
   <link rel="canonical" href="https://fu06pi.github.io/personal-resume-site/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="藍振虔 Chain Lan ｜ 市場筆記">
@@ -13,169 +13,292 @@
   <meta property="og:url" content="https://fu06pi.github.io/personal-resume-site/">
   <meta property="og:image" content="https://fu06pi.github.io/personal-resume-site/assets/taipei.webp">
   <meta property="og:image:alt" content="台北屋頂與遠山之間的台北 101">
-  <link rel="icon" href="assets/book.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=20261229">
-  <script defer src="assets/notes.js?v=20261229"></script>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css?v=20270101">
+  <script>document.documentElement.classList.add('js')</script>
+  <script defer src="assets/field.js?v=20270101"></script>
+  <script defer src="assets/notes.js?v=20270101"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
-  <header class="wrap">
-    <a class="brand" href="#top"><img src="assets/book.svg" width="40" height="36" alt="">市場筆記</a>
-    <button class="menu" type="button" aria-controls="primary-nav" aria-expanded="false" hidden>選單<span aria-hidden="true"></span></button>
-    <nav id="primary-nav" aria-label="主要導覽">
-      <a href="#work">研究作品</a><a href="#about">關於我</a><a href="#approach">研究方法</a><a href="#timeline">近期紀錄</a><a href="#contact">聯絡我</a>
-    </nav>
+  <header class="desk-bar">
+    <div class="wrap bar-inner">
+      <a class="brand" href="#top"><img src="assets/mark.svg" width="28" height="28" alt="">市場筆記</a>
+      <p class="desk-meta"><span>TPE DESK</span><span>實踐大學財金</span><span>2026.12.26</span></p>
+      <button class="menu" type="button" aria-controls="primary-nav" aria-expanded="false" hidden>選單<span aria-hidden="true"></span></button>
+      <nav id="primary-nav" aria-label="主要導覽">
+        <a href="#work">研究作品</a><a href="#about">關於我</a><a href="#approach">研究方法</a><a href="#timeline">近期紀錄</a><a href="#contact">聯絡我</a>
+      </nav>
+    </div>
   </header>
-  <main id="main" class="wrap">
-    <section class="intro" aria-labelledby="name">
-      <div>
-        <h1 id="name">藍振虔 <i lang="en">Chain Lan</i></h1>
-        <p>我在實踐大學讀財金，之前念的是機械。<br>我在開盤前寫下對台股的預測，收盤後再回頭看，誤差出在開盤跳空，還是盤中走勢？</p>
-        <div class="actions">
-          <a href="#work">看研究作品 <span aria-hidden="true">↓</span></a>
-          <a href="https://github.com/fu06pi" lang="en">GitHub <span aria-hidden="true">↗</span></a>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
+      <canvas id="field" class="field" aria-hidden="true"></canvas>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker"><span class="live-dot" aria-hidden="true"></span>RESEARCH TERMINAL · 求職與研究筆記</p>
+          <h1 id="name">藍振虔 <i lang="en">Chain Lan</i></h1>
+          <p class="lede">我在實踐大學讀財金，之前念的是機械。<br>我在開盤前寫下對台股的預測，收盤後再回頭看，誤差出在開盤跳空，還是盤中走勢？</p>
+          <div class="actions">
+            <a class="btn" href="#work">看研究作品 <span aria-hidden="true">↓</span></a>
+            <a class="btn ghost" href="https://github.com/fu06pi" lang="en">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="hero-hint">點一下粒子場會產生波紋。捲動時粒子會跟著位移。</p>
         </div>
+        <aside class="hero-panel" aria-label="研究摘要">
+          <header>
+            <span>SESSION</span>
+            <span>STATIC SAMPLE</span>
+          </header>
+          <dl>
+            <div><dt>共同樣本</dt><dd>179 <small>交易日</small></dd></div>
+            <div><dt>加權收盤 MAE</dt><dd>103.26 <small>bp</small></dd></div>
+            <div><dt>基準</dt><dd>夜盤 <small>簡單基準</small></dd></div>
+            <div><dt>狀態</dt><dd>求實習 <small>銀行／證券／保險投資</small></dd></div>
+          </dl>
+          <p class="fine">歷史比較無法代表未來績效，也不構成投資建議。</p>
+        </aside>
       </div>
-      <img class="skyline" src="assets/taipei.webp" width="1859" height="846" fetchpriority="high" alt="台北屋頂、遠山與台北 101 的靛藍線稿，一輪朱紅色的太陽掛在天際。">
+      <div class="wrap ticker" aria-hidden="true">
+        <span>TAIEX 179D</span>
+        <span>CLOSE MAE 103.26</span>
+        <span>NANYA / WINBOND 7Q</span>
+        <span>XAUUSD PF 0.786</span>
+        <span>LOL 7166</span>
+        <span>NQ · GC ORB</span>
+      </div>
     </section>
 
-    <section id="work" aria-labelledby="works-title">
-      <div class="section-head">
-        <h2 id="works-title">研究作品</h2>
-        <div class="filters" role="group" aria-label="作品類別" hidden>
-          <button type="button" data-filter="all" aria-pressed="true">全部</button>
-          <button type="button" data-filter="market" aria-pressed="false">市場研究</button>
-          <button type="button" data-filter="trading" aria-pressed="false">策略與風控</button>
-          <button type="button" data-filter="academic" aria-pressed="false">課程專題</button>
-        </div>
-        <span id="count" class="sr" role="status"></span>
-      </div>
-      <article id="project-taiex" data-category="market" class="feature">
-        <div class="story">
-          <p class="byline"><span>01</span>台股預測 <time datetime="2026-09">2026.01 – 09</time></p>
-          <h3>預測台股收盤價，<br>模型贏得過夜盤嗎？</h3>
-          <p>我挑了加權指數和台指期都有資料的 179 個交易日，讓五種方法預測每天的開盤、最高、最低和收盤價。</p>
-          <p>兩個市場的收盤價，都是簡單的夜盤基準最準。換成當天的最高和最低價，誤差最小的就變成了 TimesFM 3 夜盤殘差模型。</p>
-          <div class="links">
-            <a href="https://github.com/fu06pi/tw-market-scenario-engine/blob/d7de4eb93830616f53ad36d6a889baaffdfdf969/reports/academic/2026-11-16/README.md">基準與 Ridge 比較</a>
-            <a href="https://github.com/fu06pi/tw-market-scenario-engine/blob/d7de4eb93830616f53ad36d6a889baaffdfdf969/reports/followup/2026-11-16/README.md">TimesFM 3 報告</a>
+    <div class="wrap">
+      <section id="work" aria-labelledby="works-title">
+        <div class="section-head">
+          <div>
+            <p class="kicker">01 — 06</p>
+            <h2 id="works-title">研究作品</h2>
           </div>
-        </div>
-        <figure aria-labelledby="chart-title">
-          <figcaption id="chart-title">平均絕對誤差 <small>基點（bp） · 愈低愈準</small></figcaption>
-          <div class="controls" hidden>
-            <div role="group" aria-label="市場">
-              <button type="button" data-market="TAIEX" aria-pressed="true">加權指數</button>
-              <button type="button" data-market="TX_selected_monthly" aria-pressed="false">台指期</button>
-            </div>
-            <div role="group" aria-label="預測價位">
-              <button type="button" data-price="open" aria-pressed="false">開盤</button>
-              <button type="button" data-price="high" aria-pressed="false">最高</button>
-              <button type="button" data-price="low" aria-pressed="false">最低</button>
-              <button type="button" data-price="close" aria-pressed="true">收盤</button>
-            </div>
+          <div class="filters" role="group" aria-label="作品類別" hidden>
+            <button type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button type="button" data-filter="market" aria-pressed="false">市場研究</button>
+            <button type="button" data-filter="trading" aria-pressed="false">策略與風控</button>
+            <button type="button" data-filter="academic" aria-pressed="false">課程專題</button>
           </div>
-          <ul id="comparison" aria-label="加權指數收盤價平均絕對誤差（基點）">
-            <li class="best"><span>簡單夜盤基準</span><i style="width:64.54%"></i><b>103.26</b></li>
-            <li><span>TimesFM 3 · 夜盤殘差</span><i style="width:66.49%"></i><b>106.39</b></li>
-            <li><span>Ridge · 加入夜盤</span><i style="width:68.68%"></i><b>109.88</b></li>
-            <li><span>Ridge · 無夜盤</span><i style="width:88.26%"></i><b>141.21</b></li>
-            <li><span>TimesFM 3 · 歷史價格</span><i style="width:92.32%"></i><b>147.71</b></li>
-          </ul>
-          <p class="result" role="status" aria-atomic="true">加權指數收盤價以簡單夜盤基準的誤差最小，為 103.26 基點。</p>
-          <p class="fine">以昨收為基準，100 基點等於 1%。各方法使用的資料不同，結果僅適用於這段歷史樣本。</p>
-          <details class="comparison-table">
-            <summary>並排看兩個市場的收盤誤差</summary>
-            <table>
-              <caption>收盤價平均絕對誤差（基點）</caption>
-              <thead><tr><th scope="col">方法</th><th scope="col">加權指數</th><th scope="col">台指期</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">簡單夜盤基準</th><td>103.26</td><td>106.69</td></tr>
-                <tr><th scope="row">TimesFM 3 · 夜盤殘差</th><td>106.39</td><td>108.39</td></tr>
-                <tr><th scope="row">Ridge · 加入夜盤</th><td>109.88</td><td>109.73</td></tr>
-                <tr><th scope="row">Ridge · 無夜盤</th><td>141.21</td><td>154.03</td></tr>
-                <tr><th scope="row">TimesFM 3 · 歷史價格</th><td>147.71</td><td>158.21</td></tr>
-              </tbody>
-            </table>
-          </details>
-        </figure>
-      </article>
-      <details data-category="academic market">
-        <summary><span class="num">02</span><span class="topic">財報分析</span><span class="headline">南亞科與華邦電，景氣回升時獲利差在哪？</span><span class="meta">七季財報</span></summary>
-        <div class="detail">
-          <p>南亞科主力是 DRAM，華邦電還有快閃記憶體。兩家公司碰上同一波記憶體行情，毛利率和營業利益率會一起走嗎？我們用 TEJ Next 的單季合併財報，從 2025 年第一季一路比到 2026 年第三季。</p>
-          <p>我負責小組報告的產業部分，整理兩家公司的產品組合、供需變化，以及 AI 需求如何影響記憶體廠的產能分配。</p>
+          <span id="count" class="sr" role="status"></span>
         </div>
-      </details>
-      <details data-category="trading">
-        <summary><span class="num">03</span><span class="topic">策略回測</span><span class="headline">為什麼我停用了黃金反轉策略？</span><span class="meta">133 筆模擬交易</span></summary>
-        <div class="detail">
-          <p>我把看盤時用的 ICT／SMC 反轉條件寫成固定規則，用 MT5 回測一年的黃金五分鐘行情。所有版本都虧損，表現最好的 ob_only 版本，每虧損 100 元，賺回來的只有約 79 元。</p>
-          <p>這個版本共 133 筆模擬交易，獲利因子 0.786，最大回撤 4.79%。我在 2026 年 6 月把它移出實盤候選清單。</p>
-          <p class="fine">XAUUSD 歷史回測期間為 2025.05.27 至 2026.05.27。</p>
-          <a href="https://github.com/fu06pi/mt5-auto-trading-system/blob/af5845fd3e5d2e7615e522423c7e7ec5f03ed575/docs/retired_strategies/xauusd_ict_smc_reversal.md">查看停用紀錄</a>
-        </div>
-      </details>
-      <details data-category="academic">
-        <summary><span class="num">04</span><span class="topic">統計分析</span><span class="headline">《英雄聯盟》前十分鐘，金幣愈多愈難估？</span><span class="meta">7,166 場對局</span></summary>
-        <div class="detail">
-          <p>擊殺、助攻和補兵數，能解釋藍隊在前十分鐘賺到多少金幣嗎？我用多元迴歸估計藍隊的總金幣，再把 7,166 場訓練資料依模型預估的金幣數分組。</p>
-          <p>預估金幣最多的那一組，殘差標準差比最低組高出 45.8%。各組的誤差分散程度不同，所以我採用 HC3 穩健標準誤來估計迴歸係數的不確定性。</p>
-        </div>
-      </details>
-      <details data-category="market trading">
-        <summary><span class="num">05</span><span class="topic">市場研究</span><span class="headline">突破開盤區間後，價格還能走多遠？</span><span class="meta">研究中</span></summary>
-        <div class="detail">
-          <p>我在追蹤那斯達克 100 期貨（NQ）和黃金期貨（GC）。價格突破開盤區間時，我先記下它在成交量加權平均價（VWAP）的上方或下方，再追蹤進場後最大的有利和不利變動。</p>
-          <p>我想知道交易時段會不會影響突破後的走勢。下一步是按時段分組，把交易成本也算進回測。</p>
-        </div>
-      </details>
-      <details data-category="academic">
-        <summary><span class="num">06</span><span class="topic">財金專題</span><span class="headline">川普新政如何影響台灣電子股？</span><span class="meta">政策與產業</span></summary>
-        <div class="detail">
-          <p>政策消息傳出後，電子股的漲跌有多少是跟著大盤走的？這份課程專題整理美國政策變動可能影響台灣電子股的三條途徑，包括供應鏈調整、產業預期改變，以及投資人對公司的重新評價。</p>
-        </div>
-      </details>
-      <p class="fine note">程式實作有 AI 協助。歷史比較與模擬回測無法代表未來績效，也不構成投資建議。</p>
-    </section>
+        <p class="deck-hint">點卡片展開內容。觸控裝置可左右滑動切換研究。</p>
+        <div class="bento" id="project-deck">
+          <article id="project-taiex" data-category="market" class="card card-feature is-open">
+            <button class="card-toggle" type="button" aria-expanded="true" aria-controls="panel-taiex">
+              <span class="num">01</span>
+              <span class="topic">台股預測</span>
+              <span class="headline">預測台股收盤價，模型贏得過夜盤嗎？</span>
+              <span class="meta"><time datetime="2026-09">2026.01 – 09</time></span>
+            </button>
+            <p class="teaser">我挑了加權指數和台指期都有資料的 179 個交易日，讓五種方法預測每天的開盤、最高、最低和收盤價。</p>
+            <div class="card-panel" id="panel-taiex">
+              <div class="story">
+                <p>我挑了加權指數和台指期都有資料的 179 個交易日，讓五種方法預測每天的開盤、最高、最低和收盤價。</p>
+                <p>兩個市場的收盤價，都是簡單的夜盤基準最準。換成當天的最高和最低價，誤差最小的就變成了 TimesFM 3 夜盤殘差模型。</p>
+                <div class="links">
+                  <a href="https://github.com/fu06pi/tw-market-scenario-engine/blob/d7de4eb93830616f53ad36d6a889baaffdfdf969/reports/academic/2026-11-16/README.md">基準與 Ridge 比較</a>
+                  <a href="https://github.com/fu06pi/tw-market-scenario-engine/blob/d7de4eb93830616f53ad36d6a889baaffdfdf969/reports/followup/2026-11-16/README.md">TimesFM 3 報告</a>
+                </div>
+              </div>
+              <figure aria-labelledby="chart-title">
+                <figcaption id="chart-title">平均絕對誤差 <small>基點（bp） · 愈低愈準</small></figcaption>
+                <div class="controls" hidden>
+                  <div role="group" aria-label="市場">
+                    <button type="button" data-market="TAIEX" aria-pressed="true">加權指數</button>
+                    <button type="button" data-market="TX_selected_monthly" aria-pressed="false">台指期</button>
+                  </div>
+                  <div role="group" aria-label="預測價位">
+                    <button type="button" data-price="open" aria-pressed="false">開盤</button>
+                    <button type="button" data-price="high" aria-pressed="false">最高</button>
+                    <button type="button" data-price="low" aria-pressed="false">最低</button>
+                    <button type="button" data-price="close" aria-pressed="true">收盤</button>
+                  </div>
+                </div>
+                <ul id="comparison" aria-label="加權指數收盤價平均絕對誤差（基點）">
+                  <li class="best"><span>簡單夜盤基準</span><i style="width:64.54%"></i><b>103.26</b></li>
+                  <li><span>TimesFM 3 · 夜盤殘差</span><i style="width:66.49%"></i><b>106.39</b></li>
+                  <li><span>Ridge · 加入夜盤</span><i style="width:68.68%"></i><b>109.88</b></li>
+                  <li><span>Ridge · 無夜盤</span><i style="width:88.26%"></i><b>141.21</b></li>
+                  <li><span>TimesFM 3 · 歷史價格</span><i style="width:92.32%"></i><b>147.71</b></li>
+                </ul>
+                <p class="result" role="status" aria-atomic="true">加權指數收盤價以簡單夜盤基準的誤差最小，為 103.26 基點。</p>
+                <p class="fine">以昨收為基準，100 基點等於 1%。各方法使用的資料不同，結果僅適用於這段歷史樣本。</p>
+                <details class="comparison-table">
+                  <summary>並排看兩個市場的收盤誤差</summary>
+                  <table>
+                    <caption>收盤價平均絕對誤差（基點）</caption>
+                    <thead><tr><th scope="col">方法</th><th scope="col">加權指數</th><th scope="col">台指期</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">簡單夜盤基準</th><td>103.26</td><td>106.69</td></tr>
+                      <tr><th scope="row">TimesFM 3 · 夜盤殘差</th><td>106.39</td><td>108.39</td></tr>
+                      <tr><th scope="row">Ridge · 加入夜盤</th><td>109.88</td><td>109.73</td></tr>
+                      <tr><th scope="row">Ridge · 無夜盤</th><td>141.21</td><td>154.03</td></tr>
+                      <tr><th scope="row">TimesFM 3 · 歷史價格</th><td>147.71</td><td>158.21</td></tr>
+                    </tbody>
+                  </table>
+                </details>
+              </figure>
+              <div class="card-nav">
+                <button type="button" data-step="-1">上一則</button>
+                <button type="button" data-step="1">下一則</button>
+              </div>
+            </div>
+          </article>
 
-    <section class="spread" id="about">
-      <h2>關於我</h2>
-      <div>
-        <h3>從機械工程轉到財務金融</h3>
-        <p>從國立中興大學機械工程學系轉到實踐大學財務金融學系後，我發現自己還是喜歡追問「要怎麼量？」比如說，猜對台股今天會漲，但收盤價差了五百點，這算猜對嗎？所以我把方向和價格分開檢驗。</p>
-        <p>我在找證券交易、銀行或財富管理相關的實習機會，想了解金融商品、交易風控和日常業務怎麼運作。</p>
-        <dl><dt>已通過測驗</dt><dd>金融市場常識與職業道德（2026）</dd>
-          <dt>常用工具</dt><dd>Excel、TradingView、MT5、Python 與 Colab</dd></dl>
-      </div>
-    </section>
-    <section class="spread" id="approach">
-      <h2>研究方法</h2>
-      <div>
-        <h3>如果只看夜盤，我能估得多準？</h3>
-        <p>台指期夜盤已經反映了部分海外消息。我想知道，多看一段歷史價格，能不能把預測誤差再壓低一點。</p>
-        <p>盤前先定好資料截止時間，存下預測、資料來源和模型版本。比較時只用所有方法都有資料的交易日，避免某個模型剛好少算了幾個難猜的日子。</p>
-        <p>收盤後，我把開盤、最高、最低和收盤價逐一對回去。誤差特別大的那幾天，先查日期、合約和換月，再看問題出在隔夜跳空，還是開盤後的走勢。</p>
-        <div class="links"><a href="https://github.com/fu06pi/tw-market-scenario-engine/blob/main/docs/presentation/figures/timesfm3-ohlc-flow.svg">四價預測流程圖</a><a href="https://github.com/fu06pi/tw-market-scenario-engine">研究程式碼</a></div>
-      </div>
-    </section>
-    <section class="spread" id="timeline">
-      <h2>近期紀錄</h2>
-      <ol>
-        <li><time datetime="2026-12">2026.12</time><div>整理南亞科與華邦電七季財報，完成《英雄聯盟》專題的迴歸殘差檢查。</div></li>
-        <li><time datetime="2026-12-15">2026.12.15</time><div>公開<a href="https://github.com/fu06pi/tw-market-scenario-engine/blob/main/docs/presentation/figures/timesfm3-ohlc-flow.svg">台股四價預測流程圖</a>，標出各階段能使用的資料。</div></li>
-        <li><time datetime="2026-11">2026.11</time><div>比較兩個市場、五種方法，再從加入夜盤的 Ridge 模型中，分別找出五個收盤誤差最大的交易日，逐一回查。</div></li>
-        <li><time datetime="2026-10">2026.10</time><div>整理川普政策與台灣電子股專題，準備銀行與證券實習申請。</div></li>
-        <li><time datetime="2026-09">2026.09</time><div>開始把盤前假說跟當日實際走勢放在一起，留下判斷失準的案例。</div></li>
-        <li><time datetime="2026-06">2026.06</time><div>回看 MT5 歷史模擬，記錄放棄黃金反轉策略的原因。</div></li>
-      </ol>
-    </section>
-    <section class="spread" id="contact">
-      <h2>聯絡我</h2>
-      <div><p>想討論台股研究、財報分析或實習機會，歡迎傳訊息給我。</p>
-        <div class="links"><a href="https://github.com/fu06pi">GitHub / fu06pi</a><span>Telegram / @chain4655</span></div>
-      </div>
-    </section>
+          <article data-category="academic market" class="card">
+            <button class="card-toggle" type="button" aria-expanded="false" aria-controls="panel-memory">
+              <span class="num">02</span>
+              <span class="topic">財報分析</span>
+              <span class="headline">南亞科與華邦電，景氣回升時獲利差在哪？</span>
+              <span class="meta">七季財報</span>
+            </button>
+            <p class="teaser">南亞科主力是 DRAM，華邦電還有快閃記憶體。兩家公司碰上同一波記憶體行情，毛利率和營業利益率會一起走嗎？</p>
+            <div class="card-panel" id="panel-memory">
+              <p>南亞科主力是 DRAM，華邦電還有快閃記憶體。兩家公司碰上同一波記憶體行情，毛利率和營業利益率會一起走嗎？我們用 TEJ Next 的單季合併財報，從 2025 年第一季一路比到 2026 年第三季。</p>
+              <p>我負責小組報告的產業部分，整理兩家公司的產品組合、供需變化，以及 AI 需求如何影響記憶體廠的產能分配。</p>
+              <div class="card-nav">
+                <button type="button" data-step="-1">上一則</button>
+                <button type="button" data-step="1">下一則</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="trading" class="card">
+            <button class="card-toggle" type="button" aria-expanded="false" aria-controls="panel-gold">
+              <span class="num">03</span>
+              <span class="topic">策略回測</span>
+              <span class="headline">為什麼我停用了黃金反轉策略？</span>
+              <span class="meta">133 筆模擬交易</span>
+            </button>
+            <p class="teaser">我把看盤時用的 ICT／SMC 反轉條件寫成固定規則，用 MT5 回測一年的黃金五分鐘行情。</p>
+            <div class="card-panel" id="panel-gold">
+              <p>我把看盤時用的 ICT／SMC 反轉條件寫成固定規則，用 MT5 回測一年的黃金五分鐘行情。所有版本都虧損，表現最好的 ob_only 版本，每虧損 100 元，賺回來的只有約 79 元。</p>
+              <p>這個版本共 133 筆模擬交易，獲利因子 0.786，最大回撤 4.79%。我在 2026 年 6 月把它移出實盤候選清單。</p>
+              <p class="fine">XAUUSD 歷史回測期間為 2025.05.27 至 2026.05.27。</p>
+              <a href="https://github.com/fu06pi/mt5-auto-trading-system/blob/af5845fd3e5d2e7615e522423c7e7ec5f03ed575/docs/retired_strategies/xauusd_ict_smc_reversal.md">查看停用紀錄</a>
+              <div class="card-nav">
+                <button type="button" data-step="-1">上一則</button>
+                <button type="button" data-step="1">下一則</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="academic" class="card">
+            <button class="card-toggle" type="button" aria-expanded="false" aria-controls="panel-lol">
+              <span class="num">04</span>
+              <span class="topic">統計分析</span>
+              <span class="headline">《英雄聯盟》前十分鐘，金幣愈多愈難估？</span>
+              <span class="meta">7,166 場對局</span>
+            </button>
+            <p class="teaser">擊殺、助攻和補兵數，能解釋藍隊在前十分鐘賺到多少金幣嗎？</p>
+            <div class="card-panel" id="panel-lol">
+              <p>擊殺、助攻和補兵數，能解釋藍隊在前十分鐘賺到多少金幣嗎？我用多元迴歸估計藍隊的總金幣，再把 7,166 場訓練資料依模型預估的金幣數分組。</p>
+              <p>預估金幣最多的那一組，殘差標準差比最低組高出 45.8%。各組的誤差分散程度不同，所以我採用 HC3 穩健標準誤來估計迴歸係數的不確定性。</p>
+              <div class="card-nav">
+                <button type="button" data-step="-1">上一則</button>
+                <button type="button" data-step="1">下一則</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="market trading" class="card">
+            <button class="card-toggle" type="button" aria-expanded="false" aria-controls="panel-orb">
+              <span class="num">05</span>
+              <span class="topic">市場研究</span>
+              <span class="headline">突破開盤區間後，價格還能走多遠？</span>
+              <span class="meta">研究中</span>
+            </button>
+            <p class="teaser">我在追蹤那斯達克 100 期貨（NQ）和黃金期貨（GC）。</p>
+            <div class="card-panel" id="panel-orb">
+              <p>我在追蹤那斯達克 100 期貨（NQ）和黃金期貨（GC）。價格突破開盤區間時，我先記下它在成交量加權平均價（VWAP）的上方或下方，再追蹤進場後最大的有利和不利變動。</p>
+              <p>我想知道交易時段會不會影響突破後的走勢。下一步是按時段分組，把交易成本也算進回測。</p>
+              <div class="card-nav">
+                <button type="button" data-step="-1">上一則</button>
+                <button type="button" data-step="1">下一則</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="academic" class="card">
+            <button class="card-toggle" type="button" aria-expanded="false" aria-controls="panel-policy">
+              <span class="num">06</span>
+              <span class="topic">財金專題</span>
+              <span class="headline">川普新政如何影響台灣電子股？</span>
+              <span class="meta">政策與產業</span>
+            </button>
+            <p class="teaser">政策消息傳出後，電子股的漲跌有多少是跟著大盤走的？</p>
+            <div class="card-panel" id="panel-policy">
+              <p>政策消息傳出後，電子股的漲跌有多少是跟著大盤走的？這份課程專題整理美國政策變動可能影響台灣電子股的三條途徑，包括供應鏈調整、產業預期改變，以及投資人對公司的重新評價。</p>
+              <div class="card-nav">
+                <button type="button" data-step="-1">上一則</button>
+                <button type="button" data-step="1">下一則</button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="fine note">程式實作有 AI 協助。歷史比較與模擬回測無法代表未來績效，也不構成投資建議。</p>
+      </section>
+
+      <section class="spread" id="about">
+        <div class="spread-label">
+          <p class="kicker">BACKGROUND</p>
+          <h2>關於我</h2>
+        </div>
+        <div class="panel">
+          <h3>從機械工程轉到財務金融</h3>
+          <p>從國立中興大學機械工程學系轉到實踐大學財務金融學系後，我發現自己還是喜歡追問「要怎麼量？」比如說，猜對台股今天會漲，但收盤價差了五百點，這算猜對嗎？所以我把方向和價格分開檢驗。</p>
+          <p>我在找證券交易、銀行或財富管理相關的實習機會，想了解金融商品、交易風控和日常業務怎麼運作。</p>
+          <dl>
+            <dt>已通過測驗</dt><dd>金融市場常識與職業道德（2026）</dd>
+            <dt>常用工具</dt><dd>Excel、TradingView、MT5、Python 與 Colab</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="spread" id="approach">
+        <div class="spread-label">
+          <p class="kicker">METHOD</p>
+          <h2>研究方法</h2>
+        </div>
+        <div class="panel">
+          <h3>如果只看夜盤，我能估得多準？</h3>
+          <p>台指期夜盤已經反映了部分海外消息。我想知道，多看一段歷史價格，能不能把預測誤差再壓低一點。</p>
+          <p>盤前先定好資料截止時間，存下預測、資料來源和模型版本。比較時只用所有方法都有資料的交易日，避免某個模型剛好少算了幾個難猜的日子。</p>
+          <p>收盤後，我把開盤、最高、最低和收盤價逐一對回去。誤差特別大的那幾天，先查日期、合約和換月，再看問題出在隔夜跳空，還是開盤後的走勢。</p>
+          <div class="links"><a href="https://github.com/fu06pi/tw-market-scenario-engine/blob/main/docs/presentation/figures/timesfm3-ohlc-flow.svg">四價預測流程圖</a><a href="https://github.com/fu06pi/tw-market-scenario-engine">研究程式碼</a></div>
+        </div>
+      </section>
+
+      <section class="spread" id="timeline">
+        <div class="spread-label">
+          <p class="kicker">LOG</p>
+          <h2>近期紀錄</h2>
+        </div>
+        <ol class="panel log">
+          <li><time datetime="2026-12">2026.12</time><div>整理南亞科與華邦電七季財報，完成《英雄聯盟》專題的迴歸殘差檢查。</div></li>
+          <li><time datetime="2026-12-15">2026.12.15</time><div>公開<a href="https://github.com/fu06pi/tw-market-scenario-engine/blob/main/docs/presentation/figures/timesfm3-ohlc-flow.svg">台股四價預測流程圖</a>，標出各階段能使用的資料。</div></li>
+          <li><time datetime="2026-11">2026.11</time><div>比較兩個市場、五種方法，再從加入夜盤的 Ridge 模型中，分別找出五個收盤誤差最大的交易日，逐一回查。</div></li>
+          <li><time datetime="2026-10">2026.10</time><div>整理川普政策與台灣電子股專題，準備銀行與證券實習申請。</div></li>
+          <li><time datetime="2026-09">2026.09</time><div>開始把盤前假說跟當日實際走勢放在一起，留下判斷失準的案例。</div></li>
+          <li><time datetime="2026-06">2026.06</time><div>回看 MT5 歷史模擬，記錄放棄黃金反轉策略的原因。</div></li>
+        </ol>
+      </section>
+
+      <section class="spread" id="contact">
+        <div class="spread-label">
+          <p class="kicker">CONTACT</p>
+          <h2>聯絡我</h2>
+        </div>
+        <div class="panel">
+          <p>想討論台股研究、財報分析或實習機會，歡迎傳訊息給我。</p>
+          <div class="links"><a href="https://github.com/fu06pi">GitHub / fu06pi</a><span>Telegram / @chain4655</span></div>
+        </div>
+      </section>
+    </div>
   </main>
   <footer class="wrap"><span>© 2026 藍振虔 Chain Lan</span><span>研究更新於 2026.12.26</span><a href="#top">回到頂端 ↑</a></footer>
 </body>

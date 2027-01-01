@@ -1,8 +1,10 @@
 # 藍振虔 Chain Lan ｜ 市場筆記
 
-[Public site](https://fu06pi.github.io/personal-resume-site/) · Research edition 2026-12-26 · Layout 2026-12-29
+[Public site](https://fu06pi.github.io/personal-resume-site/) · Research edition 2026-12-26 · Visual prototype 2027-01-01
 
 A Traditional Chinese portfolio about market research and financial analysis. GitHub Pages serves the root of `main`. No build, telemetry, external font or live market feed is required.
+
+The 2027-01-01 branch is a visual prototype only: dark research-terminal hero, ASCII particle field and bento cards. Research copy is unchanged. Review the pull request before merging; `main` stays the live paper edition until then.
 
 ## Research and sources
 
@@ -16,8 +18,8 @@ The interactive chart uses 179 shared evaluation days per market (2026-01-02 thr
 
 ## Page structure
 
-- `#top` introduces Chain Lan. The Taipei engraving is AI-generated artwork for this edition.
-- `#work` has category filters, an interactive comparison, a static two-market table and five expandable notes.
+- `#top` introduces Chain Lan on a dark desk with a lightweight ASCII particle field.
+- `#work` has category filters, a bento of six expandable cards, an interactive comparison and a static two-market table.
 - `#about`, `#approach`, `#timeline` and `#contact` cover background, forecasting practice, notes and public contact information.
 
 ## Content rules
@@ -32,6 +34,6 @@ The interactive chart uses 179 shared evaluation days per market (2026-01-02 thr
 
 ## Preview and deploy
 
-From the repository root run `python3 -m http.server 8088` and open http://localhost:8088/. Check all anchor targets and the 6 / 3 / 2 / 3 project counts. Switch markets and all four price fields, cross-check both close series with the table, and test the mobile menu including Escape. Without scripts, the navigation, default chart, table and project notes remain available. Check the narrowest display at 320px.
+From the repository root run `python3 -m http.server 8088` and open http://localhost:8088/. Check all anchor targets and the 6 / 3 / 2 / 3 project counts. Switch markets and all four price fields, cross-check both close series with the table, expand each card, and test the mobile menu including Escape. Without scripts, the navigation, default chart, table and project notes remain available. Check the narrowest display at 320px.
 
-Keep HTML fallback values, sources, scripts, styles, design notes and asset version queries in sync. After committing, verify Pages deployment for the same commit and inspect the public site.
+Keep HTML fallback values, sources, scripts, styles, design notes and asset version queries in sync. After committing, verify Pages deployment for the same commit and inspect the public site. Do not merge a visual prototype to `main` until the owner has reviewed it.
