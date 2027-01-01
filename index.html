@@ -14,10 +14,10 @@
   <meta property="og:image" content="https://fu06pi.github.io/personal-resume-site/assets/taipei.webp">
   <meta property="og:image:alt" content="台北屋頂與遠山之間的台北 101">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=20270101">
+  <link rel="stylesheet" href="assets/styles.css?v=20270101b">
   <script>document.documentElement.classList.add('js')</script>
-  <script defer src="assets/field.js?v=20270101"></script>
-  <script defer src="assets/notes.js?v=20270101"></script>
+  <script defer src="assets/field.js?v=20270101b"></script>
+  <script defer src="assets/notes.js?v=20270101b"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
@@ -35,38 +35,13 @@
   <main id="main">
     <section class="hero" aria-labelledby="name">
       <canvas id="field" class="field" aria-hidden="true"></canvas>
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="kicker"><span class="live-dot" aria-hidden="true"></span>RESEARCH TERMINAL · 求職與研究筆記</p>
-          <h1 id="name">藍振虔 <i lang="en">Chain Lan</i></h1>
-          <p class="lede">我在實踐大學讀財金，之前念的是機械。<br>我在開盤前寫下對台股的預測，收盤後再回頭看，誤差出在開盤跳空，還是盤中走勢？</p>
-          <div class="actions">
-            <a class="btn" href="#work">看研究作品 <span aria-hidden="true">↓</span></a>
-            <a class="btn ghost" href="https://github.com/fu06pi" lang="en">GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-          <p class="hero-hint">點一下粒子場會產生波紋。捲動時粒子會跟著位移。</p>
+      <div class="hero-copy">
+        <h1 id="name">藍振虔 <i lang="en">Chain Lan</i></h1>
+        <p>財金系市場研究與量化回測<br>尋找銀行、證券與保險投資實習</p>
+        <div class="actions">
+          <a class="btn" href="#work">看研究作品</a>
+          <a class="btn ghost" href="https://github.com/fu06pi" lang="en">GitHub</a>
         </div>
-        <aside class="hero-panel" aria-label="研究摘要">
-          <header>
-            <span>SESSION</span>
-            <span>STATIC SAMPLE</span>
-          </header>
-          <dl>
-            <div><dt>共同樣本</dt><dd>179 <small>交易日</small></dd></div>
-            <div><dt>加權收盤 MAE</dt><dd>103.26 <small>bp</small></dd></div>
-            <div><dt>基準</dt><dd>夜盤 <small>簡單基準</small></dd></div>
-            <div><dt>狀態</dt><dd>求實習 <small>銀行／證券／保險投資</small></dd></div>
-          </dl>
-          <p class="fine">歷史比較無法代表未來績效，也不構成投資建議。</p>
-        </aside>
-      </div>
-      <div class="wrap ticker" aria-hidden="true">
-        <span>TAIEX 179D</span>
-        <span>CLOSE MAE 103.26</span>
-        <span>NANYA / WINBOND 7Q</span>
-        <span>XAUUSD PF 0.786</span>
-        <span>LOL 7166</span>
-        <span>NQ · GC ORB</span>
       </div>
     </section>
 
@@ -87,14 +62,14 @@
         </div>
         <p class="deck-hint">點卡片展開內容。觸控裝置可左右滑動切換研究。</p>
         <div class="bento" id="project-deck">
-          <article id="project-taiex" data-category="market" class="card card-feature is-open">
-            <button class="card-toggle" type="button" aria-expanded="true" aria-controls="panel-taiex">
+          <article id="project-taiex" data-category="market" class="card card-feature">
+            <button class="card-toggle" type="button" aria-expanded="false" aria-controls="panel-taiex">
               <span class="num">01</span>
               <span class="topic">台股預測</span>
               <span class="headline">預測台股收盤價，模型贏得過夜盤嗎？</span>
               <span class="meta"><time datetime="2026-09">2026.01 – 09</time></span>
             </button>
-            <p class="teaser">我挑了加權指數和台指期都有資料的 179 個交易日，讓五種方法預測每天的開盤、最高、最低和收盤價。</p>
+            <p class="teaser">179 個交易日裡，收盤價仍是簡單夜盤基準最準：103.26 bp。</p>
             <div class="card-panel" id="panel-taiex">
               <div class="story">
                 <p>我挑了加權指數和台指期都有資料的 179 個交易日，讓五種方法預測每天的開盤、最高、最低和收盤價。</p>
@@ -156,7 +131,7 @@
               <span class="headline">南亞科與華邦電，景氣回升時獲利差在哪？</span>
               <span class="meta">七季財報</span>
             </button>
-            <p class="teaser">南亞科主力是 DRAM，華邦電還有快閃記憶體。兩家公司碰上同一波記憶體行情，毛利率和營業利益率會一起走嗎？</p>
+            <p class="teaser">七季財報：同一波記憶體行情，兩家公司的獲利路徑並不一致。</p>
             <div class="card-panel" id="panel-memory">
               <p>南亞科主力是 DRAM，華邦電還有快閃記憶體。兩家公司碰上同一波記憶體行情，毛利率和營業利益率會一起走嗎？我們用 TEJ Next 的單季合併財報，從 2025 年第一季一路比到 2026 年第三季。</p>
               <p>我負責小組報告的產業部分，整理兩家公司的產品組合、供需變化，以及 AI 需求如何影響記憶體廠的產能分配。</p>
@@ -174,7 +149,7 @@
               <span class="headline">為什麼我停用了黃金反轉策略？</span>
               <span class="meta">133 筆模擬交易</span>
             </button>
-            <p class="teaser">我把看盤時用的 ICT／SMC 反轉條件寫成固定規則，用 MT5 回測一年的黃金五分鐘行情。</p>
+            <p class="teaser">一年回測全數虧損；最佳版本 PF 0.786，已移出實盤候選。</p>
             <div class="card-panel" id="panel-gold">
               <p>我把看盤時用的 ICT／SMC 反轉條件寫成固定規則，用 MT5 回測一年的黃金五分鐘行情。所有版本都虧損，表現最好的 ob_only 版本，每虧損 100 元，賺回來的只有約 79 元。</p>
               <p>這個版本共 133 筆模擬交易，獲利因子 0.786，最大回撤 4.79%。我在 2026 年 6 月把它移出實盤候選清單。</p>
@@ -194,7 +169,7 @@
               <span class="headline">《英雄聯盟》前十分鐘，金幣愈多愈難估？</span>
               <span class="meta">7,166 場對局</span>
             </button>
-            <p class="teaser">擊殺、助攻和補兵數，能解釋藍隊在前十分鐘賺到多少金幣嗎？</p>
+            <p class="teaser">7,166 場對局：預估金幣最高組的殘差標準差高出 45.8%。</p>
             <div class="card-panel" id="panel-lol">
               <p>擊殺、助攻和補兵數，能解釋藍隊在前十分鐘賺到多少金幣嗎？我用多元迴歸估計藍隊的總金幣，再把 7,166 場訓練資料依模型預估的金幣數分組。</p>
               <p>預估金幣最多的那一組，殘差標準差比最低組高出 45.8%。各組的誤差分散程度不同，所以我採用 HC3 穩健標準誤來估計迴歸係數的不確定性。</p>
@@ -212,7 +187,7 @@
               <span class="headline">突破開盤區間後，價格還能走多遠？</span>
               <span class="meta">研究中</span>
             </button>
-            <p class="teaser">我在追蹤那斯達克 100 期貨（NQ）和黃金期貨（GC）。</p>
+            <p class="teaser">研究中：追蹤 NQ／GC 突破開盤區間後的有利與不利變動。</p>
             <div class="card-panel" id="panel-orb">
               <p>我在追蹤那斯達克 100 期貨（NQ）和黃金期貨（GC）。價格突破開盤區間時，我先記下它在成交量加權平均價（VWAP）的上方或下方，再追蹤進場後最大的有利和不利變動。</p>
               <p>我想知道交易時段會不會影響突破後的走勢。下一步是按時段分組，把交易成本也算進回測。</p>
@@ -230,7 +205,7 @@
               <span class="headline">川普新政如何影響台灣電子股？</span>
               <span class="meta">政策與產業</span>
             </button>
-            <p class="teaser">政策消息傳出後，電子股的漲跌有多少是跟著大盤走的？</p>
+            <p class="teaser">課程專題：政策消息後，電子股漲跌有多少只是跟著大盤走。</p>
             <div class="card-panel" id="panel-policy">
               <p>政策消息傳出後，電子股的漲跌有多少是跟著大盤走的？這份課程專題整理美國政策變動可能影響台灣電子股的三條途徑，包括供應鏈調整、產業預期改變，以及投資人對公司的重新評價。</p>
               <div class="card-nav">
@@ -250,6 +225,7 @@
         </div>
         <div class="panel">
           <h3>從機械工程轉到財務金融</h3>
+          <p>我在實踐大學讀財金，之前念的是機械。我在開盤前寫下對台股的預測，收盤後再回頭看，誤差出在開盤跳空，還是盤中走勢？</p>
           <p>從國立中興大學機械工程學系轉到實踐大學財務金融學系後，我發現自己還是喜歡追問「要怎麼量？」比如說，猜對台股今天會漲，但收盤價差了五百點，這算猜對嗎？所以我把方向和價格分開檢驗。</p>
           <p>我在找證券交易、銀行或財富管理相關的實習機會，想了解金融商品、交易風控和日常業務怎麼運作。</p>
           <dl>

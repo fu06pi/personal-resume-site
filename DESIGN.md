@@ -1,46 +1,39 @@
-# 量化研究終端
+# 粒子雕塑開場
 
-2027-01-01 · Visual prototype for the December 26 research edition. Content is unchanged; layout, colour and interaction are new.
+2027-01-01 · Second visual prototype. The first dark-terminal pass was rejected for being text-heavy and visually weak. Research copy is unchanged.
 
 ## Direction
 
-The site now reads as a dark quantitative-finance desk: a terminal-like opening, then a bento of research cards. The tone stays internship and research, not a game HUD. Traditional Chinese copy, measured values and negative results stay in the foreground.
+The first screen is the animation. A dense pixel/ASCII field fills the viewport, bursts on load, and assembles into a large `藍振虔` sculpture with a quiet candlestick spine. Drag, tap and scroll tear the form apart; it reforms when the pointer lifts. The tone stays finance research, not a game HUD.
 
-The previous beige paper, Taipei engraving and vermilion bookmark are retired from the page. The hero visual is a hand-written 2D ASCII/pixel particle field. No generated images, no Three.js, no webfonts, no large bitmaps.
+Text on the first screen is only the name, one line of what he does, and two actions. The session panel and ticker are gone.
 
 ## Layout
 
-Open with a compact desk bar, then a two-column hero: name, first-person introduction and actions on the left; the particle field on the right. A static research strip under the hero repeats four facts already on the page (179 shared days, 103.26 bp close MAE, seven-quarter memory comparison, retired gold backtest).
+The desk bar sits over the hero. Below the fold, `#work` is a scannable bento: title plus one-line takeaway. Full notes, the MAE chart and source links open on expand. About, method, log and contact stay available as short panels.
 
-`#work` is a bento of six cards. Phone is one column, tablet two columns, desktop a 12-column bento with the TAIEX study spanning two rows. Each card shows its number, topic, headline and meta. Tap, click, Enter or Space expands the note. On touch devices a horizontal swipe moves to the previous or next visible card. Arrow keys do the same when a card toggle is focused. Escape collapses the open card.
-
-The TAIEX card still pairs the short result with five horizontal bars. The scale stays at zero to 160 basis points. Values are printed, and the minimum is named in text. The two-market close table remains available without JavaScript.
-
-About, method, chronology and contact stay anchored prose, now in terminal panels rather than paper spreads.
+Phone is one column, tablet two columns, desktop a 12-column bento. Cards expand by tap, click, Enter or Space. Swipe and arrow keys move between cards.
 
 ## Particle field
 
-The field is original canvas code. Inspiration is the lightweight ASCII ponds at ascii.3301921.xyz, ascii-koi and koi-ascii; no source was copied.
+Original canvas 2D code. No Three.js, no image assets.
 
-- Desktop: 80–120 particles. Phones and tablets: 40–60.
-- Glyphs are terminal marks (`· + : * ░ ▒ 01`), not fish or sprites.
-- Idle motion is a slow lattice drift. Click or tap emits a ripple that pushes particles out; they spring home.
-- Scroll adds a short parallax offset by depth.
+- Desktop about 2600 particles. Tablet about 1500. Phone about 920.
+- Most particles are pixels; a few are ASCII marks.
+- Load: particles fly in and form the name. Idle: the form holds and flows.
+- Hover repels, drag tears, click/tap sends a shockwave, scroll breaks the sculpture.
 - The loop pauses when the tab is hidden or the hero leaves the viewport.
-- `prefers-reduced-motion: reduce` draws one static frame and skips the loop.
-- Knobs live at the top of `assets/field.js`: counts, colours, density, spring, ripple force, glyph set.
+- `prefers-reduced-motion: reduce` draws the formed sculpture once.
+- Knobs live at the top of `assets/field.js`.
 
 ## Visual tokens
 
 - Desk `#070b10`, panel `#0e151d`, raised `#141d28`, line `#243140`.
 - Ink `#e6edf4`, body `#c3ced9`, muted `#8b9aab`.
-- Amber `#e0b15a` for emphasis, active controls and the best chart row.
-- Data cyan `#6ec8c0` for secondary marks and idle particles.
-- Loss `#d37a6a` only where a retired or weaker result needs a quiet warning.
-- System sans for Chinese text, tabular monospace for labels, ticks and measured values. No font requests.
-- Content width up to 1180px. Bento at 1100px, two columns from 700px, single column below that. Mobile navigation at 700px.
-- Keep native links, visible focus, keyboard controls, button states, chart announcements and reduced-motion support.
+- Amber `#e0b15a`, data cyan `#6ec8c0`.
+- System sans for Chinese text, tabular monospace for measured values. No font requests.
+- Keep native links, visible focus, keyboard controls, chart announcements and reduced-motion support.
 
 ## Interaction notes
 
-Without scripts, navigation, the default chart, the close table and every project note remain readable. Filters, chart switches, card expand and the particle field are enhancements. The field canvas is `aria-hidden`; it is decoration, not content.
+Without scripts, navigation, the default chart, the close table and every project note remain readable. The canvas is `aria-hidden`.

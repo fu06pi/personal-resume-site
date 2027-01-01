@@ -136,8 +136,6 @@ function filter(category) {
     if (!item.hidden) count++;
     if (item.hidden) setCard(item, false);
   });
-  const open = visibleCards().find(card => card.classList.contains('is-open'));
-  if (!open && visibleCards()[0]) openCard(visibleCards()[0], false);
   document.querySelector('#count').textContent = '顯示 ' + count + ' 項研究';
 }
 

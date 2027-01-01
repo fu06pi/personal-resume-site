@@ -4,7 +4,7 @@
 
 A Traditional Chinese portfolio about market research and financial analysis. GitHub Pages serves the root of `main`. No build, telemetry, external font or live market feed is required.
 
-The 2027-01-01 branch is a visual prototype only: dark research-terminal hero, ASCII particle field and bento cards. Research copy is unchanged. Review the pull request before merging; `main` stays the live paper edition until then.
+The 2027-01-01 branch is a visual prototype only: a full-viewport particle sculpture, minimal hero text, and bento cards with one-line takeaways. Research copy is unchanged. Review the pull request before merging; `main` stays the live paper edition until then.
 
 ## Research and sources
 
@@ -18,8 +18,8 @@ The interactive chart uses 179 shared evaluation days per market (2026-01-02 thr
 
 ## Page structure
 
-- `#top` introduces Chain Lan on a dark desk with a lightweight ASCII particle field.
-- `#work` has category filters, a bento of six expandable cards, an interactive comparison and a static two-market table.
+- `#top` is a full-viewport particle sculpture. The only hero text is the name, one line of work, and two actions.
+- `#work` has category filters, a bento of six expandable cards, an interactive comparison and a static two-market table. Cards show a title and one-line takeaway until opened.
 - `#about`, `#approach`, `#timeline` and `#contact` cover background, forecasting practice, notes and public contact information.
 
 ## Content rules
