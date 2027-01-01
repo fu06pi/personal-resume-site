@@ -17,7 +17,7 @@ const errors = {
 };
 
 const menu = document.querySelector('.menu');
-const header = document.querySelector('header');
+const header = document.querySelector('.desk-bar');
 const nav = document.querySelector('nav');
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
@@ -26,7 +26,7 @@ function setMenu(open) {
 menu.hidden = false;
 menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
 document.addEventListener('click', event => {
-  if (!menu.contains(event.target)) setMenu(false);
+  if (!menu.contains(event.target) && !nav.contains(event.target)) setMenu(false);
 });
 document.addEventListener('focusin', event => {
   if (!header.contains(event.target)) setMenu(false);
@@ -58,13 +58,83 @@ function plot() {
     title + '以' + method + '的誤差最小，為 ' + values[best].toFixed(2) + ' 基點。';
 }
 
-const projects = [...document.querySelectorAll('[data-category]')];
+const cards = [...document.querySelectorAll('.card[data-category]')];
 const filters = document.querySelector('.filters');
+function visibleCards() {
+  return cards.filter(card => !card.hidden);
+}
+function setCard(card, open) {
+  card.classList.toggle('is-open', open);
+  const toggle = card.querySelector('.card-toggle');
+  toggle.setAttribute('aria-expanded', String(open));
+}
+function closeOthers(except) {
+  cards.forEach(card => {
+    if (card !== except) setCard(card, false);
+  });
+}
+function openCard(card, focusToggle) {
+  if (!card || card.hidden) return;
+  closeOthers(card);
+  setCard(card, true);
+  card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  if (focusToggle) card.querySelector('.card-toggle').focus();
+}
+function stepCard(from, delta) {
+  const list = visibleCards();
+  const index = list.indexOf(from);
+  if (index < 0 || !list.length) return;
+  const next = list[(index + delta + list.length) % list.length];
+  openCard(next, true);
+}
+
+cards.forEach(card => {
+  const toggle = card.querySelector('.card-toggle');
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    if (open) openCard(card, false);
+    else setCard(card, false);
+  });
+  toggle.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+      event.preventDefault();
+      stepCard(card, 1);
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      stepCard(card, -1);
+    } else if (event.key === 'Escape') {
+      setCard(card, false);
+    }
+  });
+  card.querySelectorAll('[data-step]').forEach(button => {
+    button.addEventListener('click', () => stepCard(card, Number(button.dataset.step)));
+  });
+});
+
+let touchX = 0;
+let touchY = 0;
+const deck = document.querySelector('#project-deck');
+deck.addEventListener('touchstart', event => {
+  const touch = event.changedTouches[0];
+  touchX = touch.clientX;
+  touchY = touch.clientY;
+}, { passive: true });
+deck.addEventListener('touchend', event => {
+  const touch = event.changedTouches[0];
+  const dx = touch.clientX - touchX;
+  const dy = touch.clientY - touchY;
+  if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.35) return;
+  const card = event.target.closest('.card');
+  if (!card || card.hidden) return;
+  stepCard(card, dx < 0 ? 1 : -1);
+}, { passive: true });
+
 function filter(category) {
   let count = 0;
-  projects.forEach(item => {
+  cards.forEach(item => {
     item.hidden = category !== 'all' && !item.dataset.category.split(' ').includes(category);
     if (!item.hidden) count++;
+    if (item.hidden) setCard(item, false);
   });
   document.querySelector('#count').textContent = '顯示 ' + count + ' 項研究';
 }
@@ -81,9 +151,9 @@ connect(filters, button => filter(button.dataset.filter));
 plot();
 controls.hidden = filters.hidden = false;
 function revealLinkedStudy() {
-  if (location.hash === '#project-taiex' && projects[0].hidden) {
+  if (location.hash === '#project-taiex' && cards[0].hidden) {
     filters.querySelector('[data-filter="all"]').click();
-    projects[0].scrollIntoView();
+    cards[0].scrollIntoView();
   }
 }
 window.addEventListener('hashchange', revealLinkedStudy);

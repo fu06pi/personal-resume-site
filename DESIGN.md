@@ -1,19 +1,50 @@
-# 市場筆記
+# ASCII 錦鯉池開場
 
-2026-12-29 · Content based on the December 26 research edition
+2027-01-01 · Third visual prototype. The owner asked for a koi pond hero, no name in the center, and a new colour system. Research copy is unchanged.
+
+## Direction
+
+The first screen is the pond. Several ASCII koi swim across a full-viewport canvas. Tap, click and drag leave ripples; nearby fish scatter, then settle back into cruise. Scroll shifts the water. The center stays empty for a later decision. The name is a visually hidden `h1`.
+
+Hero text is one line of what he does, plus two actions, placed at the bottom so they do not compete with the fish.
+
+## Palettes
+
+A preview-only switcher, also `?palette=1|2|3`:
+
+1. Ink black, warm white, one vermilion koi.
+2. Deep ink-green pond, cream, gold.
+3. Paper white, black ink fish, one red accent.
+
+The live `main` site does not show the switcher.
 
 ## Layout
 
-Open with the author's name, a brief first-person introduction and an original illustration of Taipei. Keep the atmospheric illustration separate from the research chart. The open book and vermilion bookmark also serve as the favicon.
+The desk bar is brand plus navigation. Below the fold, `#work` is a scannable bento: title plus one-line takeaway. Full notes, the MAE chart and source links open on expand.
 
-The first study pairs a short result with five horizontal bars. The scale stays at zero to 160 basis points for every view. Recheck that ceiling when updating the data. Always print values and identify the minimum in text. The disclosure beneath the chart compares the two markets at close even without JavaScript.
+Phone is one column, tablet two columns, desktop a 12-column bento.
 
-The rest of the index uses numbered rows with native disclosure controls. Keep education, method, chronology and contact anchored and legible as prose. Use factual questions and include negative results.
+## Pond
 
-## Visual references
+Original canvas 2D code. No Three.js and no image assets. The koi outline and character-grid shading follow the public method in these open-source ponds; the source here is written for this site.
 
-- Paper #faf9f4, ink #182747 and vermilion #b8371c for active controls and emphasis.
-- Traditional Chinese Ming or Song type for headings, system sans for text, tabular monospace for measured values. No font requests.
-- Content width up to 1180px. Collapse the study and text columns at 820px, then stack the masthead and provide mobile navigation at 700px.
-- Keep native links, visible focus, keyboard controls, button states, chart announcements and reduced-motion support.
-- The local skyline asset is an 1859 × 846 WebP. Use multiply blending over the paper background.
+- [stqfdyr/ascii-pond](https://github.com/stqfdyr/ascii-pond) (MIT): spine projection, koi half-width, swept fins, notched tail, tile wash plus density glyphs.
+- [pursurer/ascii-koi](https://github.com/pursurer/ascii-koi) (MIT): the same spine raster, with markings pinned to body coordinates.
+- [stackedlol/ascii-sharks](https://github.com/stackedlol/ascii-sharks) (MIT) and [Ahmet-Dedeler/ascii-koi](https://github.com/Ahmet-Dedeler/ascii-koi) (MIT): shaded character cells, sparse glyphs on lit skin, dense glyphs in shadow.
+- [Luckmorecat/koi-ascii](https://github.com/Luckmorecat/koi-ascii) (MIT) and [i098/ascii-koi](https://github.com/i098/ascii-koi) (Apache-2.0): visual references for elongated bodies and flowing tails.
+
+- Desktop six koi, tablet four, phone three. Each fish picks a far point in the hero, turns at the edges, and wraps, so the pond fills the viewport.
+- The canvas follows the hero box. A ResizeObserver catches the late layout that htmlpreview and slow stylesheets can produce, so the fish are never left in a short top strip.
+- Water is a quiet character field. Ripples use a two-buffer wave grid.
+- Each koi is a 20-node spine with a travelling wave. The body is a slim taper with a distinct head, swept fins and a long notched tail. Cells are washed in skin or patch colour and etched with a brightness glyph.
+- The loop pauses when the tab is hidden or the hero leaves the viewport.
+- `prefers-reduced-motion: reduce` draws one still pond.
+- Knobs live at the top of `assets/pond.js`.
+
+## Visual tokens
+
+Tokens live on `html[data-palette]`. System sans for Chinese text, tabular monospace for measured values. No font requests.
+
+## Interaction notes
+
+Without scripts, navigation, the default chart, the close table and every project note remain readable. The canvas is `aria-hidden`.
